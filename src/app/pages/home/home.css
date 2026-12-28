@@ -236,20 +236,26 @@
   }
 
   .home-hero-visual {
+    grid-column: 1 / -1;
+  }
+
+  .home-hero-title {
+    font-size: 4.5rem;
+  }
+}
+
+/* Wide screens: the tooth fills the right half of the hero. Narrower: it stacks under the copy. */
+@media (min-width: 1280px) {
+  .home-hero-visual {
     position: absolute;
     inset-block: 0;
     inset-inline-end: 0;
     width: 50%;
     height: auto;
-    padding-inline-end: var(--page-gutter, 2rem);
   }
 
   .home-hero-layout {
     min-height: min(calc(100svh - 11rem), 42rem);
-  }
-
-  .home-hero-title {
-    font-size: 4.5rem;
   }
 }
 
@@ -277,12 +283,12 @@
 .home-stage-head > * { max-width: 28rem; }
 .home-stage-title { margin: 1rem 0 0; color: #fff; font-size: clamp(1.75rem, 3vw, 2.75rem); font-weight: 800; line-height: 1.1; }
 .home-stage-text { margin: 1rem 0 0; color: #a3a3a3; line-height: 1.6; }
-@media (max-width: 1023px) {
+@media (max-width: 1279px) {
   .home-stage { height: auto; min-height: 0; display: flex; flex-direction: column; padding-top: 3rem; }
   .home-stage-head { position: static; order: 1; padding-bottom: 1.5rem; }
   .home-stage .home-stage-model { position: relative; inset: auto; order: 2; width: 100%; height: 34rem; }
 }
-@media (min-width: 1024px) {
+@media (min-width: 1280px) {
   .home-stage .home-stage-model { inset-inline-start: 24%; }
 }
 .home-stage .ui-section-badge { color: #d4d4d4; background: #171717; border: 1px solid #262626; }

@@ -1254,3 +1254,8 @@ a[href*="wa.me"]:focus-visible {
     transition: none;
   }
 }
+
+/* A 3D workstation that is part of the page: edge to edge on the dark canvas colour, no card frame. */
+.stage-band { margin-inline: calc(50% - 50vw); background: #090909; }
+.stage-band .full-mouth-container,
+.stage-band .tooth-viewer-container { border: 0; border-radius: 0; box-shadow: none; }
