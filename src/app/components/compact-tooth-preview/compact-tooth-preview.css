@@ -27,3 +27,20 @@
 .compact-preview-cta-icon { font-size:.9rem; transition:transform .16s ease; }
 .compact-preview-cta:hover .compact-preview-cta-icon { transform:translateX(.15rem); }
 @media(max-width:560px) { .compact-preview-viewport { aspect-ratio:1/1; min-height:15rem; } .compact-preview-header { padding:.8rem .9rem; } .compact-preview-modes { gap:.25rem; padding:.55rem .4rem; } .preview-mode-button { padding:.42rem .45rem; font-size:.62rem; } .compact-preview-footer { align-items:stretch; flex-direction:column; } .compact-preview-cta { width:100%; margin:0; } }
+
+/* Stage: the tooth is the page itself; copy and controls sit over it. */
+:host(.stage) { height: 100%; }
+:host(.stage) .compact-preview-card { position: relative; height: 100%; overflow: visible; background: transparent; border: 0; border-radius: 0; box-shadow: none; }
+:host(.stage) .compact-preview-viewport { position: absolute; inset: 0; aspect-ratio: auto; min-height: 0; background: transparent; }
+:host(.stage) .compact-preview-header,
+:host(.stage) .compact-preview-selector,
+:host(.stage) .compact-preview-modes,
+:host(.stage) .compact-preview-footer { position: relative; z-index: 2; background: transparent; border: 0; }
+:host(.stage) .compact-preview-header { padding: 1.25rem 0 .25rem; }
+:host(.stage) .compact-preview-selector { justify-content: flex-start; gap: .5rem; padding: .5rem 0; }
+:host(.stage) .tooth-preset-button { flex: 0 0 auto; border-color: #404040; }
+:host(.stage) .compact-preview-modes { justify-content: flex-start; margin-top: auto; padding: .5rem 0; }
+:host(.stage) .compact-preview-footer { padding: .5rem 0 1.25rem; }
+:host(.stage) .compact-preview-controls { z-index: 3; }
+:host(.stage) .compact-preview-footer { justify-content: flex-start; gap: 1rem; }
+:host(.stage) .compact-preview-cta { margin-inline-start: 0; }

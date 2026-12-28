@@ -6,6 +6,7 @@ import {
   computed,
   viewChild,
   OnInit,
+  input,
   output
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -28,6 +29,7 @@ interface GuidedStep {
 @Component({
   selector: 'app-jawline-3d-viewer',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '[class.embedded]': 'embedded()' },
   imports: [CommonModule, MatIconModule, Dental3DViewportComponent],
   templateUrl: './jawline-3d-viewer.html',
   styleUrl: './jawline-3d-viewer.css',
@@ -43,6 +45,8 @@ export class Jawline3dViewerComponent implements OnInit {
 
   // Outputs
   openToothExplorer = output<number>();
+  /** Sits directly in the page: no card frame or title bar, the section around it supplies the heading. */
+  embedded = input(false);
 
   // State Signals
   viewMode = signal<'explore' | 'learn'>('explore');

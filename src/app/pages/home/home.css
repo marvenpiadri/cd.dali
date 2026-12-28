@@ -58,18 +58,6 @@
   transition: background-color .18s ease, border-color .18s ease;
 }
 
-.home-model-frame {
-  position: relative;
-  width: 100%;
-  height: auto;
-  overflow: hidden;
-  min-height: 24rem;
-  border: 1px solid var(--border-subtle);
-  border-radius: 1.25rem;
-  background: var(--surface);
-  box-shadow: 0 20px 50px rgb(0 0 0 / .16);
-}
-
 @media (max-width: 640px) {
   .home-hero {
     padding-block: 3.5rem;
@@ -80,10 +68,6 @@
     font-size: clamp(2.3rem, 10vw, 3.5rem);
   }
 
-  .home-model-frame {
-    min-height: 20rem;
-    border-radius: 1rem;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -102,10 +86,15 @@
   width: 100%;
 }
 
+.home-hero.ui-section {
+  padding-block: 2.5rem;
+}
+
 .home-hero {
+  position: relative;
   overflow: hidden;
-  color: #fff;
-  border-bottom: 1px solid var(--border-subtle);
+  color: #f5f5f5;
+  background: #090909; /* matches the 3D canvas so the tooth has no visible edge */
 }
 
 .home-hero-inner {
@@ -213,14 +202,12 @@
 }
 
 .home-hero-visual {
-  display: flex;
-  justify-content: center;
   min-width: 0;
+  height: 32rem;
 }
 
 .home-hero-preview {
-  width: 100%;
-  max-width: 28rem;
+  height: 100%;
 }
 
 @media (min-width: 640px) {
@@ -245,10 +232,20 @@
 
   .home-hero-copy {
     grid-column: span 7;
+    max-width: 38rem;
   }
 
   .home-hero-visual {
-    grid-column: span 5;
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: 50%;
+    height: auto;
+    padding-inline-end: var(--page-gutter, 2rem);
+  }
+
+  .home-hero-layout {
+    min-height: min(calc(100svh - 11rem), 42rem);
   }
 
   .home-hero-title {
@@ -256,20 +253,36 @@
   }
 }
 
+
+
+
+/* 3D stage section: full-bleed, the canvas fills it and the heading sits over it. */
+.home-stage {
+  position: relative;
+  height: min(100svh, 52rem);
+  min-height: 34rem;
+  overflow: clip;
+  background: #090909;
+  color: #f5f5f5;
+}
+.home-stage .home-stage-model { position: absolute; inset: 0; width: auto; height: auto; } /* beats the viewer host width:100%, which would push the offset model past the right edge */
+.home-stage-head {
+  position: absolute;
+  inset-inline: 0;
+  top: 3rem;
+  z-index: 2;
+  max-width: 100%;
+  pointer-events: none;
+}
+.home-stage-head > * { max-width: 28rem; }
+.home-stage-title { margin: 1rem 0 0; color: #fff; font-size: clamp(1.75rem, 3vw, 2.75rem); font-weight: 800; line-height: 1.1; }
+.home-stage-text { margin: 1rem 0 0; color: #a3a3a3; line-height: 1.6; }
+@media (max-width: 1023px) {
+  .home-stage { height: auto; min-height: 0; display: flex; flex-direction: column; padding-top: 3rem; }
+  .home-stage-head { position: static; order: 1; padding-bottom: 1.5rem; }
+  .home-stage .home-stage-model { position: relative; inset: auto; order: 2; width: 100%; height: 34rem; }
+}
 @media (min-width: 1024px) {
-  .home-model-frame { height: 43.75rem; }
+  .home-stage .home-stage-model { inset-inline-start: 24%; }
 }
-
-
-/* The hero used to force white typography even when the page switched to light mode. */
-:host-context(.light) .home-hero { color: var(--text-primary); }
-:host-context(.light) .home-hero-badge {
-  color: var(--text-secondary);
-  background: var(--surface-raised);
-  border-color: var(--border-subtle);
-}
-:host-context(.light) .home-hero-title,
-:host-context(.light) .home-hero-stat-value { color: var(--text-primary); }
-:host-context(.light) .home-hero-description,
-:host-context(.light) .home-hero-stat-label { color: var(--text-secondary); }
-:host-context(.light) .home-hero-stats { border-top-color: var(--border-subtle); }
+.home-stage .ui-section-badge { color: #d4d4d4; background: #171717; border: 1px solid #262626; }
