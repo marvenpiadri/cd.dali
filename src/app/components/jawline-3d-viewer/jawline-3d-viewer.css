@@ -390,3 +390,8 @@
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Embedded: the model is part of the page, not a framed widget. */
+:host(.embedded) #jawline-viewer-container { border: 0; border-radius: 0; box-shadow: none; background: transparent; }
+:host(.embedded) #jawline-header-bar { position: absolute; top: .75rem; inset-inline-end: 1rem; z-index: 20; padding: 0; border: 0; background: transparent; }
+:host(.embedded) #jawline-header-bar > div:first-child { display: none; }

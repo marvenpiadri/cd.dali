@@ -22,6 +22,7 @@ export interface ToothTypePreset {
 @Component({
   selector: 'app-compact-tooth-preview',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '[class.stage]': 'stage()' },
   imports: [RouterLink, Dental3DViewportComponent],
   templateUrl: './compact-tooth-preview.html',
   styleUrl: './compact-tooth-preview.css',
@@ -37,6 +38,8 @@ export class CompactToothPreviewComponent {
   readonly ctaLink = input<string[]>([ '/atlas', 'tooth-explorer' ]);
   readonly showDetailsCta = input<boolean>(true);
   readonly badgeLabel = input<string>('Micro-CT 3D');
+  /** Fills its parent as part of the page: no card frame, controls float over the model. */
+  readonly stage = input<boolean>(false);
 
   readonly viewport = viewChild<Dental3DViewportComponent>('viewport');
 

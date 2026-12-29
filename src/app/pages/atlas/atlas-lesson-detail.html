@@ -95,7 +95,7 @@
 
       <!-- Main Interactive Grid: 3D Stage + Learning Controls -->
       @if (currentLesson.id === 'permanent-dentition') {
-        <div class="mb-8">
+        <div class="stage-band mb-8">
           <app-full-mouth-explorer
             [initialToothFdi]="selectedToothFdi()"
             (openToothExplorer)="onOpenToothExplorer($event)">
@@ -104,8 +104,9 @@
       }
 
       @if (currentLesson.id === 'the-jaw') {
-        <div class="mb-8 w-full h-auto lg:h-[700px] rounded-2xl overflow-hidden shadow-2xl border border-slate-800">
+        <div class="stage-band mb-8 h-auto lg:h-[700px]">
           <app-jawline-3d-viewer
+            [embedded]="true"
             (openToothExplorer)="onOpenToothExplorer($event)">
           </app-jawline-3d-viewer>
         </div>
@@ -117,7 +118,7 @@
         <div class="lg:col-span-8 flex flex-col gap-4">
           
           <!-- 3D Canvas Box -->
-          <div class="lesson-model-frame relative w-full h-[450px] sm:h-[540px] rounded-2xl overflow-hidden">
+          <div class="lesson-model-frame relative w-full h-[450px] sm:h-[540px] overflow-hidden">
             
             <app-dental-3d-viewport 
               [modelType]="currentLesson.modelType"

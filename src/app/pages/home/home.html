@@ -66,7 +66,8 @@
               badgeLabel="Micro-CT #46"
               [ctaText]="'heroToothCta' | translate"
               [ctaLink]="['/atlas']"
-              [showDetailsCta]="true">
+              [showDetailsCta]="true"
+              [stage]="true">
             </app-compact-tooth-preview>
           </div>
         </div>
@@ -222,26 +223,16 @@
     </div>
   </section>
 
-  <!-- SECTION 2.5: Interactive 3D Jawline & Dental Arch Centerpiece -->
-  <section class="ui-dark-section">
-    <div class="ui-container">
-      <div class="ui-centered-section-heading">
-        <div class="ui-section-badge">
-          <span class="material-icons ui-section-badge-icon">scatter_plot</span>
-          <span>{{ 'jawScannerBadge' | translate }}</span>
-        </div>
-        <h2 class="ui-section-title">
-          {{ 'jawScannerTitle' | translate }}
-        </h2>
-        <p class="ui-section-description">
-          {{ 'jawScannerSubtitle' | translate }}
-        </p>
+  <!-- SECTION 2.5: the jaw is the section itself, not a boxed widget -->
+  <section class="home-stage" aria-labelledby="jaw-stage-title">
+    <app-jawline-3d-viewer class="home-stage-model" [embedded]="true"></app-jawline-3d-viewer>
+    <div class="home-stage-head ui-container">
+      <div class="ui-section-badge">
+        <span class="material-icons ui-section-badge-icon" aria-hidden="true">scatter_plot</span>
+        <span>{{ 'jawScannerBadge' | translate }}</span>
       </div>
-
-      <!-- Jawline 3D Viewport Component -->
-      <div class="home-model-frame">
-        <app-jawline-3d-viewer></app-jawline-3d-viewer>
-      </div>
+      <h2 id="jaw-stage-title" class="home-stage-title">{{ 'jawScannerTitle' | translate }}</h2>
+      <p class="home-stage-text">{{ 'jawScannerSubtitle' | translate }}</p>
     </div>
   </section>
 
@@ -262,7 +253,7 @@
       </div>
 
       <!-- The Live Map Component -->
-      <app-clinic-map />
+      <app-clinic-map class="flush" />
 
     </div>
   </section>

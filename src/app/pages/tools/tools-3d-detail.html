@@ -52,15 +52,15 @@
 
       <!-- Main Interactive Workstation -->
       @if (tool.id === 'jaw-anatomy') {
-        <div class="jaw-anatomy-workstation mb-8 w-full h-auto lg:h-[75vh] lg:min-h-[680px] lg:max-h-[880px] rounded-2xl shadow-2xl border border-slate-800 bg-slate-950">
-          <app-jawline-3d-viewer (openToothExplorer)="navigateToTooth($event)"></app-jawline-3d-viewer>
+        <div class="stage-band jaw-anatomy-workstation mb-8 h-auto lg:h-[75vh] lg:min-h-[680px] lg:max-h-[880px]">
+          <app-jawline-3d-viewer [embedded]="true" (openToothExplorer)="navigateToTooth($event)"></app-jawline-3d-viewer>
         </div>
       } @else if (tool.id === 'dental-arch') {
-        <div class="mb-8 rounded-2xl shadow-2xl">
+        <div class="stage-band mb-8">
           <app-full-mouth-explorer [initialToothFdi]="selectedToothFdi()" (openToothExplorer)="navigateToTooth($event)"></app-full-mouth-explorer>
         </div>
       } @else if (tool.id === 'tooth-explorer') {
-        <div class="mb-8 rounded-2xl shadow-2xl">
+        <div class="stage-band mb-8">
           <app-tooth-3d-viewer [initialFdi]="selectedToothFdi()" (backToFullMouth)="navigateBackToArch()"></app-tooth-3d-viewer>
         </div>
       } @else {

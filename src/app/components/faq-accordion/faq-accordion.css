@@ -356,3 +356,9 @@
   .faq-contact-button { transition: none; }
   .animate-fade-in { animation: none; }
 }
+
+/* Flat rows divided by hairlines, not stacked cards. */
+.faq-list { gap: 0; border-top: 1px solid var(--border-strong, #cbd2cc); }
+.faq-item { border: 0; border-bottom: 1px solid var(--border-subtle, #e0e4e0); border-radius: 0; background: transparent; box-shadow: none; }
+.faq-item:hover { border-color: var(--border-subtle, #e0e4e0); }
+.faq-item.is-open { border-color: var(--border-subtle, #e0e4e0); box-shadow: none; }

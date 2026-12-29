@@ -14,7 +14,8 @@
   border: 1px solid var(--canvas-border, #292929);
   background: var(--canvas-bg, #090909);
   color: #fafafa;
-  box-shadow: var(--shadow-card, 0 18px 42px rgb(0 0 0 / .14));
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .grid-cols-16 {
@@ -28,7 +29,6 @@
 
   .lesson-model-frame {
     height: 24rem;
-    border-radius: 1rem;
   }
 }
 
