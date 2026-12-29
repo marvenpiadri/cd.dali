@@ -164,3 +164,9 @@
 :host-context(.light) .leaflet-container .leaflet-control-attribution a {
   color: #e5e5e5 !important;
 }
+
+/* Flush: the map is a band of the page, not a framed card. */
+:host(.flush) .clinic-map-card { border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+:host(.flush) .clinic-map-header { padding-inline: 0; }
+:host(.flush) .clinic-map-footer { padding-inline: 0; }
+:host(.flush) .map-frame-wrapper { margin-inline: calc(50% - 50vw); min-height: 32rem; }

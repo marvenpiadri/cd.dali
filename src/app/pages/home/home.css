@@ -292,3 +292,30 @@
   .home-stage .home-stage-model { inset-inline-start: 24%; }
 }
 .home-stage .ui-section-badge { color: #d4d4d4; background: #171717; border: 1px solid #262626; }
+
+/* Lab section: hairline-divided list instead of floating cards. */
+.home-location-section .ui-feature-cards { gap: 0 3rem; border-top: 1px solid var(--border-strong); }
+.home-location-section .ui-feature-card,
+.home-location-section .ui-feature-card:hover { padding: 1.5rem 0; background: none; border: 0; border-bottom: 1px solid var(--border-subtle); border-radius: 0; box-shadow: none; transform: none; }
+.home-location-section .ui-feature-icon { width: auto; height: auto; margin-bottom: .75rem; background: none; border-radius: 0; justify-content: flex-start; }
+
+/* Learning domains: three columns split by hairlines. */
+.home-learning-section .ui-category-grid { gap: 0; border-top: 1px solid var(--border-strong); }
+.home-learning-section .ui-category-card,
+.home-learning-section .ui-category-card:hover { padding: 2rem 2rem 2rem 0; background: none; border: 0; border-bottom: 1px solid var(--border-subtle); border-radius: 0; box-shadow: none; transform: none; }
+.home-learning-section .ui-category-icon { width: auto; height: auto; margin-bottom: 1rem; color: var(--text-primary); background: none; border-radius: 0; }
+@media (min-width: 1024px) {
+  .home-learning-section .ui-category-card { border-bottom: 0; }
+  .home-learning-section .ui-category-card + .ui-category-card { padding-inline-start: 2rem; border-inline-start: 1px solid var(--border-subtle); }
+}
+
+/* Closing band: same dark ground as the 3D stages, no card. */
+.ui-emergency-section {
+  --text-primary: #fff;
+  --text-secondary: #a3a3a3;
+  --surface-raised: #171717;
+  --border-subtle: #262626;
+  --border-strong: #404040;
+  background: #090909;
+}
+.ui-emergency-section .ui-emergency-card { padding: 0; background: none; border: 0; border-radius: 0; }
