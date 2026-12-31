@@ -35,6 +35,146 @@ export class TranslationService {
   readonly effectiveDir = computed<'rtl' | 'ltr'>(() => (this.isRtl() ? 'rtl' : 'ltr'));
 
   private readonly dictionary: Translations = {
+    h2Title: {
+      fr: 'Votre sourire, entre de bonnes mains.',
+      ar: 'ابتسامتك في أيدٍ أمينة.',
+      en: 'Your smile, in good hands.',
+    },
+    h2Lead: {
+      fr: 'Soins dentaires à Témara. Tournez la mâchoire pour voir ce que nous soignons et comment protéger vos dents au quotidien.',
+      ar: 'رعاية الأسنان في تمارة. أدر الفك لترى ما نعالجه وكيف تحمي أسنانك يوميًا.',
+      en: 'Dental care in Témara. Turn the jaw to see what we treat and how to protect your teeth every day.',
+    },
+    h2Drag: {
+      fr: 'Faites glisser pour tourner',
+      ar: 'اسحب للتدوير',
+      en: 'Drag to rotate',
+    },
+    h2PresKicker: {
+      fr: 'Santé de la bouche',
+      ar: 'صحة الفم',
+      en: 'Mouth health',
+    },
+    h2PresTitle: {
+      fr: 'Comment une bouche s’abîme, et comment l’éviter',
+      ar: 'كيف يتضرر الفم وكيف نتجنب ذلك',
+      en: 'How a mouth gets damaged, and how to prevent it',
+    },
+    h2S0T: {
+      fr: 'Une bouche saine',
+      ar: 'فم سليم',
+      en: 'A healthy mouth',
+    },
+    h2S0D: {
+      fr: 'Des gencives roses et fermes, des dents sans douleur, aucun saignement au brossage. C’est l’état à préserver.',
+      ar: 'لثة وردية متماسكة وأسنان بلا ألم ولا نزيف عند التفريش. هذه هي الحالة التي نحافظ عليها.',
+      en: 'Pink, firm gums, pain-free teeth, no bleeding when you brush. This is the state to protect.',
+    },
+    h2S1T: {
+      fr: 'La plaque s’installe',
+      ar: 'تتراكم اللويحة',
+      en: 'Plaque builds up',
+    },
+    h2S1D: {
+      fr: 'Un film de bactéries se forme sur les dents en quelques heures. Un brossage de deux minutes, deux fois par jour, et le fil dentaire l’éliminent. Laissé en place, il durcit en tartre.',
+      ar: 'تتكوّن طبقة من البكتيريا على الأسنان خلال ساعات. يزيلها التفريش دقيقتين مرتين يوميًا واستعمال الخيط. وإن تُركت تتصلب وتصبح جيرًا.',
+      en: 'A film of bacteria forms on teeth within hours. Brushing for two minutes twice a day and flossing remove it. Left in place, it hardens into tartar.',
+    },
+    h2S2T: {
+      fr: 'Les gencives réagissent',
+      ar: 'تتفاعل اللثة',
+      en: 'Gums react',
+    },
+    h2S2D: {
+      fr: 'Rougeur, gonflement, saignement au brossage : c’est souvent une gingivite. Prise tôt, elle se soigne. Ignorée, elle peut atteindre l’os qui soutient les dents.',
+      ar: 'احمرار وتورم ونزيف عند التفريش: غالبًا التهاب اللثة. يُعالج إن اكتُشف مبكرًا، أما إهماله فقد يصل إلى العظم الحامل للأسنان.',
+      en: 'Redness, swelling, bleeding when brushing: often gingivitis. Caught early, it can be treated. Ignored, it can reach the bone that holds the teeth.',
+    },
+    h2S3T: {
+      fr: 'La carie creuse la dent',
+      ar: 'التسوس ينخر السن',
+      en: 'Decay eats into the tooth',
+    },
+    h2S3D: {
+      fr: 'Sucres et bactéries produisent des acides qui ramollissent l’émail. Au début, rien ne fait mal. Seul un examen permet de la voir, et seul le dentiste peut la soigner.',
+      ar: 'السكريات والبكتيريا تنتج أحماضًا تُليّن المينا. في البداية لا يوجد ألم. الفحص وحده يكشفه وطبيب الأسنان وحده يعالجه.',
+      en: 'Sugars and bacteria produce acids that soften enamel. At first nothing hurts. Only an examination can find it, and only a dentist can treat it.',
+    },
+    h2S4T: {
+      fr: 'Prévenir et protéger',
+      ar: 'الوقاية والحماية',
+      en: 'Prevent and protect',
+    },
+    h2S4D: {
+      fr: 'Un contrôle régulier, un détartrage quand il le faut, un brossage soigneux. Votre dentiste vous dit à quel rythme revenir selon votre bouche.',
+      ar: 'فحص منتظم وتنظيف الجير عند الحاجة وتفريش دقيق. يحدد لك طبيبك وتيرة العودة بحسب حالة فمك.',
+      en: 'Regular check-ups, a scale and polish when needed, careful brushing. Your dentist tells you how often to come back based on your mouth.',
+    },
+    h2CareTitle: {
+      fr: 'Comprendre un soin avant de le recevoir',
+      ar: 'افهم العلاج قبل أن تخضع له',
+      en: 'Understand a treatment before you have it',
+    },
+    h2CareLead: {
+      fr: 'Chaque fiche explique le soin en images 3D, étape par étape.',
+      ar: 'كل صفحة تشرح العلاج خطوة بخطوة بالتجسيم ثلاثي الأبعاد.',
+      en: 'Each page explains the treatment step by step in 3D.',
+    },
+    h2CareDecay: {
+      fr: 'Carie',
+      ar: 'التسوس',
+      en: 'Cavities',
+    },
+    h2CareGum: {
+      fr: 'Gencives',
+      ar: 'اللثة',
+      en: 'Gums',
+    },
+    h2CareRoot: {
+      fr: 'Dévitalisation',
+      ar: 'علاج العصب',
+      en: 'Root canal',
+    },
+    h2CareImplant: {
+      fr: 'Implant',
+      ar: 'الزرع',
+      en: 'Implant',
+    },
+    h2CareCrown: {
+      fr: 'Couronne',
+      ar: 'التاج',
+      en: 'Crown',
+    },
+    h2CareVeneer: {
+      fr: 'Facette',
+      ar: 'القشرة',
+      en: 'Veneer',
+    },
+    h2CareWisdom: {
+      fr: 'Dent de sagesse',
+      ar: 'ضرس العقل',
+      en: 'Wisdom tooth',
+    },
+    h2VisitTitle: {
+      fr: 'Venir au cabinet',
+      ar: 'زيارة العيادة',
+      en: 'Visit the clinic',
+    },
+    h2VisitCall: {
+      fr: 'Appeler',
+      ar: 'اتصل',
+      en: 'Call',
+    },
+    h2Doctors: {
+      fr: 'Praticiens',
+      ar: 'الأطباء',
+      en: 'Dentists',
+    },
+    h2Hours: {
+      fr: 'Horaires',
+      ar: 'ساعات العمل',
+      en: 'Hours',
+    },
     // Brand
     brandName: {
       fr: 'Centre Dentaire Dali',
