@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   ElementRef,
   OnDestroy,
   afterNextRender,
@@ -8,18 +9,19 @@ import {
   signal,
 } from '@angular/core';
 import {RouterLink} from '@angular/router';
+import type {ToothState} from '../../three/jaw-scene';
 import {ClinicService} from '../../services/clinic.service';
 import {TranslationService} from '../../services/translation.service';
 import {ClinicMapComponent} from '../../components/clinic-map/clinic-map';
 import {FaqAccordionComponent} from '../../components/faq-accordion/faq-accordion';
-import {SmileStageComponent} from '../../components/smile-stage/smile-stage';
+import {JawComponent} from '../../components/jaw/jaw';
 import {WhatsAppIconComponent} from '../../components/whatsapp-icon/whatsapp-icon';
 import {TranslatePipe} from '../../pipes/translate.pipe';
 
 @Component({
   selector: 'app-home',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, ClinicMapComponent, FaqAccordionComponent, SmileStageComponent, WhatsAppIconComponent, TranslatePipe],
+  imports: [RouterLink, ClinicMapComponent, FaqAccordionComponent, JawComponent, WhatsAppIconComponent, TranslatePipe],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
@@ -28,9 +30,12 @@ export class HomeComponent implements OnDestroy {
   i18n = inject(TranslationService);
   private host = inject<ElementRef<HTMLElement>>(ElementRef);
 
-  /** Presentation step shown on the jaw: 0 healthy … 4 protected. */
+  /** Presentation step shown on the jaw: 0 scan, 1 names, 2 chart, 3 plan. */
   readonly step = signal(0);
-  readonly steps = [0, 1, 2, 3, 4];
+  readonly steps = [0, 1, 2, 3];
+  /** Labels the 3D jaw shows for each tooth state, in the current language. */
+  readonly states = computed(() => Object.fromEntries((['caries', 'filling', 'crown', 'implant', 'rootcanal', 'missing'] as const).map((k) => [k, this.i18n.translate('h2St_' + k)])) as Record<ToothState, string>);
+
   readonly care = [
     {slug: 'tooth-decay', key: 'h2CareDecay'},
     {slug: 'gum-disease', key: 'h2CareGum'},

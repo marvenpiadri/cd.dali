@@ -1,10 +1,10 @@
 @if (care(); as c) {
   <section class="pres" [attr.aria-labelledby]="'care-title'">
     <div class="pres-stage">
-      @if (c.mode === 'jaw') {
-        <app-smile-stage [step]="step()" />
+      @if (c.focus === 'implant') {
+        <app-implant [step]="step()" [label]="k() + '_title' | translate" />
       } @else {
-        <app-tooth-scene [mode]="c.mode" [stage]="step()" />
+        <app-jaw [step]="jawStep()" [focus]="toothFocus()" [auto]="false" [names]="states()" [tooth]="'h2Tooth' | translate" [label]="k() + '_title' | translate" />
       }
       <ol class="pres-dots" aria-hidden="true">
         @for (s of indexes(); track s) {

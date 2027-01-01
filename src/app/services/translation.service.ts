@@ -50,6 +50,86 @@ export class TranslationService {
       ar: 'اسحب للتدوير',
       en: 'Drag to rotate',
     },
+    h2S0T: {
+      fr: 'Un examen voit ce que l’œil ne voit pas',
+      ar: 'الفحص يكشف ما لا تراه العين',
+      en: 'An examination sees what the eye cannot',
+    },
+    h2S0D: {
+      fr: 'Les dents, les racines et l’os qui les soutient se regardent ensemble. Beaucoup de problèmes ne font pas mal au début.',
+      ar: 'تُفحص الأسنان والجذور والعظم الحامل لها معًا. كثير من المشاكل لا تسبب ألمًا في البداية.',
+      en: 'Teeth, roots and the bone that holds them are looked at together. Many problems do not hurt at first.',
+    },
+    h2S1T: {
+      fr: 'Chaque dent a son numéro',
+      ar: 'لكل سن رقمها',
+      en: 'Every tooth has a number',
+    },
+    h2S1D: {
+      fr: 'Les dentistes désignent chaque dent par un numéro (système FDI). Cela permet de noter sans ambiguïté ce qui est observé sur chacune.',
+      ar: 'يسمّي أطباء الأسنان كل سن برقم (نظام FDI). هكذا يُسجَّل بدقة ما يُلاحظ على كل سن.',
+      en: 'Dentists name each tooth with a number (the FDI system), so what is seen on each one is written down without ambiguity.',
+    },
+    h2S2T: {
+      fr: 'Ce qui est trouvé est consigné',
+      ar: 'ما يُكتشف يُسجَّل',
+      en: 'What is found is charted',
+    },
+    h2S2D: {
+      fr: 'Carie, plombage, couronne, implant, dent dévitalisée, dent absente : chaque état a sa couleur sur le schéma. Passez la souris sur une dent pour le lire.',
+      ar: 'تسوس أو حشوة أو تاج أو زرعة أو سن معالج العصب أو سن مفقود: لكل حالة لون على المخطط. مرّر المؤشر على سن لقراءتها.',
+      en: 'Decay, filling, crown, implant, root canal, missing tooth: each state has its own colour on the chart. Hover a tooth to read it.',
+    },
+    h2S3T: {
+      fr: 'Un plan, dans l’ordre',
+      ar: 'خطة مرتبة',
+      en: 'A plan, in order',
+    },
+    h2S3D: {
+      fr: 'Le dentiste explique ce qu’il faut soigner en premier, ce qui peut attendre, et vous dit à quel rythme revenir. La bouche montrée ici est un exemple, pas un patient.',
+      ar: 'يشرح الطبيب ما يجب علاجه أولًا وما يمكن تأجيله ويحدد وتيرة العودة. الفم المعروض هنا مثال وليس مريضًا.',
+      en: 'The dentist explains what to treat first, what can wait, and how often to come back. The mouth shown here is an example, not a patient.',
+    },
+    h2Tooth: {
+      fr: 'Dent',
+      ar: 'سن',
+      en: 'Tooth',
+    },
+    h2St_caries: {
+      fr: 'Carie',
+      ar: 'تسوس',
+      en: 'Decay',
+    },
+    h2St_filling: {
+      fr: 'Plombage',
+      ar: 'حشوة',
+      en: 'Filling',
+    },
+    h2St_crown: {
+      fr: 'Couronne',
+      ar: 'تاج',
+      en: 'Crown',
+    },
+    h2St_implant: {
+      fr: 'Implant',
+      ar: 'زرعة',
+      en: 'Implant',
+    },
+    h2St_rootcanal: {
+      fr: 'Dévitalisation',
+      ar: 'علاج العصب',
+      en: 'Root canal',
+    },
+    h2St_missing: {
+      fr: 'Dent absente',
+      ar: 'سن مفقود',
+      en: 'Missing tooth',
+    },
+    h2Credit: {
+      fr: 'Modèles 3D dérivés d’un scanner de l’ensemble de données',
+      ar: 'نماذج ثلاثية الأبعاد مشتقة من فحص ضمن مجموعة بيانات',
+      en: '3D models derived from a scan in the dataset',
+    },
     h2PresKicker: {
       fr: 'Santé de la bouche',
       ar: 'صحة الفم',
@@ -59,56 +139,6 @@ export class TranslationService {
       fr: 'Comment une bouche s’abîme, et comment l’éviter',
       ar: 'كيف يتضرر الفم وكيف نتجنب ذلك',
       en: 'How a mouth gets damaged, and how to prevent it',
-    },
-    h2S0T: {
-      fr: 'Une bouche saine',
-      ar: 'فم سليم',
-      en: 'A healthy mouth',
-    },
-    h2S0D: {
-      fr: 'Des gencives roses et fermes, des dents sans douleur, aucun saignement au brossage. C’est l’état à préserver.',
-      ar: 'لثة وردية متماسكة وأسنان بلا ألم ولا نزيف عند التفريش. هذه هي الحالة التي نحافظ عليها.',
-      en: 'Pink, firm gums, pain-free teeth, no bleeding when you brush. This is the state to protect.',
-    },
-    h2S1T: {
-      fr: 'La plaque s’installe',
-      ar: 'تتراكم اللويحة',
-      en: 'Plaque builds up',
-    },
-    h2S1D: {
-      fr: 'Un film de bactéries se forme sur les dents en quelques heures. Un brossage de deux minutes, deux fois par jour, et le fil dentaire l’éliminent. Laissé en place, il durcit en tartre.',
-      ar: 'تتكوّن طبقة من البكتيريا على الأسنان خلال ساعات. يزيلها التفريش دقيقتين مرتين يوميًا واستعمال الخيط. وإن تُركت تتصلب وتصبح جيرًا.',
-      en: 'A film of bacteria forms on teeth within hours. Brushing for two minutes twice a day and flossing remove it. Left in place, it hardens into tartar.',
-    },
-    h2S2T: {
-      fr: 'Les gencives réagissent',
-      ar: 'تتفاعل اللثة',
-      en: 'Gums react',
-    },
-    h2S2D: {
-      fr: 'Rougeur, gonflement, saignement au brossage : c’est souvent une gingivite. Prise tôt, elle se soigne. Ignorée, elle peut atteindre l’os qui soutient les dents.',
-      ar: 'احمرار وتورم ونزيف عند التفريش: غالبًا التهاب اللثة. يُعالج إن اكتُشف مبكرًا، أما إهماله فقد يصل إلى العظم الحامل للأسنان.',
-      en: 'Redness, swelling, bleeding when brushing: often gingivitis. Caught early, it can be treated. Ignored, it can reach the bone that holds the teeth.',
-    },
-    h2S3T: {
-      fr: 'La carie creuse la dent',
-      ar: 'التسوس ينخر السن',
-      en: 'Decay eats into the tooth',
-    },
-    h2S3D: {
-      fr: 'Sucres et bactéries produisent des acides qui ramollissent l’émail. Au début, rien ne fait mal. Seul un examen permet de la voir, et seul le dentiste peut la soigner.',
-      ar: 'السكريات والبكتيريا تنتج أحماضًا تُليّن المينا. في البداية لا يوجد ألم. الفحص وحده يكشفه وطبيب الأسنان وحده يعالجه.',
-      en: 'Sugars and bacteria produce acids that soften enamel. At first nothing hurts. Only an examination can find it, and only a dentist can treat it.',
-    },
-    h2S4T: {
-      fr: 'Prévenir et protéger',
-      ar: 'الوقاية والحماية',
-      en: 'Prevent and protect',
-    },
-    h2S4D: {
-      fr: 'Un contrôle régulier, un détartrage quand il le faut, un brossage soigneux. Votre dentiste vous dit à quel rythme revenir selon votre bouche.',
-      ar: 'فحص منتظم وتنظيف الجير عند الحاجة وتفريش دقيق. يحدد لك طبيبك وتيرة العودة بحسب حالة فمك.',
-      en: 'Regular check-ups, a scale and polish when needed, careful brushing. Your dentist tells you how often to come back based on your mouth.',
     },
     h2CareTitle: {
       fr: 'Comprendre un soin avant de le recevoir',

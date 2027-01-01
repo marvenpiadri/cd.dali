@@ -1,6 +1,6 @@
 <!-- Intro: the jaw is the page -->
 <section class="intro" aria-labelledby="intro-title">
-  <app-smile-stage class="intro-jaw" [step]="0" />
+  <app-jaw class="intro-jaw" [hero]="true" [shift]="true" [names]="states()" [tooth]="'h2Tooth' | translate" [label]="'h2PresTitle' | translate" />
   <div class="intro-copy">
     <p class="intro-place">{{ 'brandName' | translate }} · {{ 'cityLocation' | translate }}</p>
     <h1 id="intro-title">{{ 'h2Title' | translate }}</h1>
@@ -19,7 +19,7 @@
 <!-- Mouth-health presentation: one jaw, five states, driven by scrolling -->
 <section class="pres" aria-labelledby="pres-title">
   <div class="pres-stage" aria-hidden="false">
-    <app-smile-stage [step]="step()" />
+    <app-jaw [step]="step()" [auto]="false" [names]="states()" [tooth]="'h2Tooth' | translate" [label]="'h2PresTitle' | translate" />
     <ol class="pres-dots" aria-hidden="true">
       @for (s of steps; track s) {
         <li [class.on]="step() === s"></li>

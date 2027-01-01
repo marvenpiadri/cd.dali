@@ -1259,3 +1259,9 @@ a[href*="wa.me"]:focus-visible {
 .stage-band { margin-inline: calc(50% - 50vw); background: #090909; }
 .stage-band .full-mouth-container,
 .stage-band .tooth-viewer-container { border: 0; border-radius: 0; box-shadow: none; }
+
+/* Labels drawn by the 3D jaw (three/jaw-scene.ts) */
+.jtag[hidden] { display: none; }
+.jtag { position: absolute; left: 0; top: 0; display: grid; place-items: center; min-width: 24px; height: 24px; margin: -12px 0 0 -12px; padding: 0 6px; border-radius: 12px; background: #050506cc; border: 1px solid #ffffff44; color: #f4f4f5; font: 500 11.5px/1 system-ui, sans-serif; will-change: transform; }
+.jtag--chart { border-color: var(--dot, #ffffff44); box-shadow: 0 0 0 2px #05050699; }
+.tip { position: absolute; z-index: 3; pointer-events: none; transform: translate(14px, 14px); padding: 6px 10px; background: #050506; border: 1px solid #ffffff33; color: #f4f4f5; font-size: 13px; white-space: nowrap; }
