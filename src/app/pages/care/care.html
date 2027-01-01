@@ -1,0 +1,42 @@
+@if (care(); as c) {
+  <section class="pres" [attr.aria-labelledby]="'care-title'">
+    <div class="pres-stage">
+      @if (c.mode === 'jaw') {
+        <app-smile-stage [step]="step()" />
+      } @else {
+        <app-tooth-scene [mode]="c.mode" [stage]="step()" />
+      }
+      <ol class="pres-dots" aria-hidden="true">
+        @for (s of indexes(); track s) {
+          <li [class.on]="step() === s"></li>
+        }
+      </ol>
+    </div>
+    <div class="pres-text">
+      <header class="pres-head">
+        <a routerLink="/" class="back">{{ 'navHome' | translate }}</a>
+        <h1 id="care-title">{{ k() + '_title' | translate }}</h1>
+        <p>{{ k() + '_lead' | translate }}</p>
+      </header>
+      @for (s of indexes(); track s) {
+        <article class="pres-step" [attr.data-step]="s" [class.on]="step() === s">
+          <h2>{{ k() + '_' + s + 't' | translate }}</h2>
+          <p>{{ k() + '_' + s + 'd' | translate }}</p>
+        </article>
+      }
+      <footer class="pres-foot">
+        <button type="button" class="btn-cta" (click)="openWhatsApp()">
+          <app-whatsapp-icon [size]="18" />
+          <span>{{ 'btnWhatsApp' | translate }}</span>
+        </button>
+        <nav class="others" aria-label="Autres soins">
+          @for (o of all; track o.slug) {
+            @if (o.slug !== c.slug) {
+              <a [routerLink]="['/atlas', o.slug]" (click)="observe()">{{ 'c_' + o.slug.replaceAll('-', '_') + '_title' | translate }}</a>
+            }
+          }
+        </nav>
+      </footer>
+    </div>
+  </section>
+}

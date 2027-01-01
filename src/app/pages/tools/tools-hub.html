@@ -185,23 +185,6 @@
 
         </div>
 
-        <!-- Right Column (5 cols): Secondary Compact 3D Tooth Preview -->
-        <div class="lg:col-span-5 space-y-2">
-          <div class="flex items-center justify-between px-1 text-xs text-neutral-500">
-            <span class="font-bold uppercase tracking-wider text-[11px] text-emerald-600 dark:text-emerald-400">Aperçu 3D Micro-CT</span>
-            <span class="font-mono">Dent #{{ selectedFdiNumber() }}</span>
-          </div>
-
-          <app-compact-tooth-preview
-            [fdi]="selectedFdiNumber()"
-            title="Aperçu 3D de la Dent"
-            ctaText="Explorer cette dent en détail 3D"
-            [ctaLink]="['/atlas', 'tooth-explorer']"
-            [showDetailsCta]="true"
-            badgeLabel="Micro-CT">
-          </app-compact-tooth-preview>
-        </div>
-
       </div>
 
     </section>
