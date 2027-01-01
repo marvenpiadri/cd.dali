@@ -50,9 +50,9 @@ p { margin: 0; }
   .intro .intro-jaw { inset-inline-start: 38%; }
 }
 @media (max-width: 1023px) {
-  .intro { display: flex; flex-direction: column; min-height: 0; }
-  .intro .intro-jaw { position: relative; inset: auto; height: 20rem; flex: none; }
-  .intro-copy { padding-top: 2.5rem; padding-bottom: 0; }
+  .intro { display: flex; flex-direction: column; align-items: stretch; min-height: 0; }
+  .intro .intro-jaw { position: relative; inset: auto; height: 22rem; flex: none; order: 2; }
+  .intro-copy { order: 1; padding-top: 2.5rem; padding-bottom: 0; }
   .intro-hint { display: none; }
   .pres-step { min-height: 40svh; }
 }

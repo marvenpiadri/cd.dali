@@ -137,14 +137,15 @@ export class SmileStageComponent implements OnDestroy {
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       // Keep the whole arch in frame on narrow screens.
-      camera.position.z = Math.max(14, 4.6 / (0.2493 * camera.aspect));
+      camera.position.z = Math.max(10.5, 4.6 / (0.2493 * camera.aspect));
       camera.updateProjectionMatrix();
     };
     size();
     const ro = new ResizeObserver(size);
     ro.observe(el);
 
-    let yaw = 0, pitch = 0.08, dragging = false, lastX = 0, lastY = 0, userYaw = 0, userPitch = 0;
+    const pitch = 0.08;
+    let yaw = 0, dragging = false, lastX = 0, lastY = 0, userYaw = 0, userPitch = 0;
     const down = (e: PointerEvent) => { dragging = true; lastX = e.clientX; lastY = e.clientY; el.setPointerCapture(e.pointerId); };
     const move = (e: PointerEvent) => {
       if (!dragging) return;
