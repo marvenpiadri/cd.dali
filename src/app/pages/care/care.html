@@ -1,42 +1,36 @@
 @if (care(); as c) {
-  <section class="pres" [attr.aria-labelledby]="'care-title'">
-    <div class="pres-stage">
-      @if (c.focus === 'implant') {
-        <app-implant [step]="step()" [label]="k() + '_title' | translate" />
-      } @else {
-        <app-jaw [step]="jawStep()" [focus]="toothFocus()" [auto]="false" [names]="states()" [tooth]="'h2Tooth' | translate" [label]="k() + '_title' | translate" />
-      }
-      <ol class="pres-dots" aria-hidden="true">
-        @for (s of indexes(); track s) {
-          <li [class.on]="step() === s"></li>
+  <section class="stage ds-stage ds-dark ds-font" aria-labelledby="care-title" tabindex="-1" (keydown)="key($event)">
+    @if (c.focus === 'implant') {
+      <app-implant [step]="step()" [label]="k() + '_title' | translate" />
+    } @else {
+      <app-jaw [step]="jawStep()" [focus]="toothFocus()" [auto]="false" [names]="states()" [tooth]="'h2Tooth' | translate" [label]="k() + '_title' | translate" />
+    }
+    <div class="head">
+      <a routerLink="/" class="back">← {{ 'navHome' | translate }}</a>
+      <h1 id="care-title">{{ k() + '_title' | translate }}</h1>
+      <p>{{ k() + '_lead' | translate }}</p>
+    </div>
+    <div class="ctl" role="group">
+      <button type="button" class="ds-chip" [attr.aria-label]="'h2Prev' | translate" (click)="go(step() - 1)">←</button>
+      <button type="button" class="ds-chip" [attr.aria-label]="'h2Next' | translate" (click)="go(step() + 1)">→</button>
+      <span class="count">{{ step() + 1 }} / {{ indexes().length }}</span>
+    </div>
+    <div class="copy" aria-live="polite" (pointerdown)="swipeStart($event)" (pointerup)="swipeEnd($event)">
+      <h2>{{ k() + '_' + step() + 't' | translate }}</h2>
+      <p>{{ k() + '_' + step() + 'd' | translate }}</p>
+      <button type="button" class="ds-btn ds-btn--solid" (click)="openWhatsApp()">
+        <app-whatsapp-icon [size]="18" />
+        <span>{{ 'btnWhatsApp' | translate }}</span>
+      </button>
+    </div>
+  </section>
+  <section class="others ds-font" [attr.aria-label]="'h2CareTitle' | translate">
+    <ul class="wrap">
+      @for (o of all; track o.slug) {
+        @if (o.slug !== c.slug) {
+          <li><a [routerLink]="['/atlas', o.slug]" (click)="step.set(0)"><span>{{ 'c_' + o.slug.replaceAll('-', '_') + '_title' | translate }}</span><span aria-hidden="true">→</span></a></li>
         }
-      </ol>
-    </div>
-    <div class="pres-text">
-      <header class="pres-head">
-        <a routerLink="/" class="back">{{ 'navHome' | translate }}</a>
-        <h1 id="care-title">{{ k() + '_title' | translate }}</h1>
-        <p>{{ k() + '_lead' | translate }}</p>
-      </header>
-      @for (s of indexes(); track s) {
-        <article class="pres-step" [attr.data-step]="s" [class.on]="step() === s">
-          <h2>{{ k() + '_' + s + 't' | translate }}</h2>
-          <p>{{ k() + '_' + s + 'd' | translate }}</p>
-        </article>
       }
-      <footer class="pres-foot">
-        <button type="button" class="btn-cta" (click)="openWhatsApp()">
-          <app-whatsapp-icon [size]="18" />
-          <span>{{ 'btnWhatsApp' | translate }}</span>
-        </button>
-        <nav class="others" aria-label="Autres soins">
-          @for (o of all; track o.slug) {
-            @if (o.slug !== c.slug) {
-              <a [routerLink]="['/atlas', o.slug]" (click)="observe()">{{ 'c_' + o.slug.replaceAll('-', '_') + '_title' | translate }}</a>
-            }
-          }
-        </nav>
-      </footer>
-    </div>
+    </ul>
   </section>
 }

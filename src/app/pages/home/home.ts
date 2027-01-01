@@ -1,15 +1,6 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  ElementRef,
-  OnDestroy,
-  afterNextRender,
-  inject,
-  signal,
-} from '@angular/core';
+import {ChangeDetectionStrategy, Component, PLATFORM_ID, afterNextRender, computed, inject, signal} from '@angular/core';
+import {isPlatformBrowser} from '@angular/common';
 import {RouterLink} from '@angular/router';
-import type {ToothState} from '../../three/jaw-scene';
 import {ClinicService} from '../../services/clinic.service';
 import {TranslationService} from '../../services/translation.service';
 import {ClinicMapComponent} from '../../components/clinic-map/clinic-map';
@@ -17,6 +8,7 @@ import {FaqAccordionComponent} from '../../components/faq-accordion/faq-accordio
 import {JawComponent} from '../../components/jaw/jaw';
 import {WhatsAppIconComponent} from '../../components/whatsapp-icon/whatsapp-icon';
 import {TranslatePipe} from '../../pipes/translate.pipe';
+import {STATE_DOT, ToothState} from '../../three/jaw-scene';
 
 @Component({
   selector: 'app-home',
@@ -25,17 +17,17 @@ import {TranslatePipe} from '../../pipes/translate.pipe';
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
-export class HomeComponent implements OnDestroy {
+export class HomeComponent {
   clinic = inject(ClinicService);
   i18n = inject(TranslationService);
-  private host = inject<ElementRef<HTMLElement>>(ElementRef);
-
-  /** Presentation step shown on the jaw: 0 scan, 1 names, 2 chart, 3 plan. */
+  /** The reel: 0 scan, 1 tooth numbers, 2 chart, 3 plan. */
   readonly step = signal(0);
   readonly steps = [0, 1, 2, 3];
-  /** Labels the 3D jaw shows for each tooth state, in the current language. */
-  readonly states = computed(() => Object.fromEntries((['caries', 'filling', 'crown', 'implant', 'rootcanal', 'missing'] as const).map((k) => [k, this.i18n.translate('h2St_' + k)])) as Record<ToothState, string>);
-
+  /** The hero jaw's slow turn, with its own pause control. */
+  readonly spin = signal(true);
+  readonly motion = signal(true);
+  readonly dots = STATE_DOT;
+  readonly stateKeys: ToothState[] = ['caries', 'filling', 'crown', 'implant', 'rootcanal', 'missing'];
   readonly care = [
     {slug: 'tooth-decay', key: 'h2CareDecay'},
     {slug: 'gum-disease', key: 'h2CareGum'},
@@ -45,28 +37,34 @@ export class HomeComponent implements OnDestroy {
     {slug: 'veneer-explorer', key: 'h2CareVeneer'},
     {slug: 'wisdom-teeth', key: 'h2CareWisdom'},
   ];
-  private io?: IntersectionObserver;
+  /** Labels the 3D jaw shows for each tooth state, in the current language. */
+  readonly states = computed(() => Object.fromEntries(this.stateKeys.map((k) => [k, this.i18n.translate('h2St_' + k)])) as Record<ToothState, string>);
+  private swipeX = 0;
 
   constructor() {
+    const browser = isPlatformBrowser(inject(PLATFORM_ID));
     afterNextRender(() => {
-      // The step whose text crosses the middle of the viewport drives the jaw.
-      this.io = new IntersectionObserver(
-        (entries) => entries.forEach((e) => e.isIntersecting && this.step.set(Number((e.target as HTMLElement).dataset['step']))),
-        {rootMargin: '-45% 0px -45% 0px'},
-      );
-      this.host.nativeElement.querySelectorAll('[data-step]').forEach((n) => this.io!.observe(n));
+      if (browser && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        this.spin.set(false);
+        this.motion.set(false);
+      }
     });
   }
 
-  ngOnDestroy() {
-    this.io?.disconnect();
+  go(i: number) {
+    const n = this.steps.length;
+    this.step.set(((i % n) + n) % n);
+  }
+  swipeStart(e: PointerEvent) { this.swipeX = e.clientX; }
+  swipeEnd(e: PointerEvent) {
+    const dx = e.clientX - this.swipeX;
+    if (Math.abs(dx) > 40) this.go(this.step() + (dx < 0 ? 1 : -1));
+  }
+  key(e: KeyboardEvent) {
+    if (e.key === 'ArrowRight') this.go(this.step() + 1);
+    else if (e.key === 'ArrowLeft') this.go(this.step() - 1);
   }
 
-  openWhatsAppGeneral() {
-    window.open(this.clinic.generateWhatsAppUrl('first_visit'), '_blank', 'noopener,noreferrer');
-  }
-
-  openWhatsAppEmergency() {
-    window.open(this.clinic.generateWhatsAppUrl('emergency'), '_blank', 'noopener,noreferrer');
-  }
+  openWhatsAppGeneral() { window.open(this.clinic.generateWhatsAppUrl('first_visit'), '_blank', 'noopener,noreferrer'); }
+  openWhatsAppEmergency() { window.open(this.clinic.generateWhatsAppUrl('emergency'), '_blank', 'noopener,noreferrer'); }
 }

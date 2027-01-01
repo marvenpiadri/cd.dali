@@ -130,6 +130,31 @@ export class TranslationService {
       ar: 'نماذج ثلاثية الأبعاد مشتقة من فحص ضمن مجموعة بيانات',
       en: '3D models derived from a scan in the dataset',
     },
+    h2Example: {
+      fr: 'Exemple de bouche : ce n’est pas un patient',
+      ar: 'مثال لفم: ليس مريضًا',
+      en: 'Example mouth: not a patient',
+    },
+    h2Stop: {
+      fr: 'Pause',
+      ar: 'إيقاف',
+      en: 'Pause',
+    },
+    h2Start: {
+      fr: 'Tourner',
+      ar: 'تدوير',
+      en: 'Rotate',
+    },
+    h2Prev: {
+      fr: 'Précédent',
+      ar: 'السابق',
+      en: 'Previous',
+    },
+    h2Next: {
+      fr: 'Suivant',
+      ar: 'التالي',
+      en: 'Next',
+    },
     h2PresKicker: {
       fr: 'Santé de la bouche',
       ar: 'صحة الفم',

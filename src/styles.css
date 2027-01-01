@@ -1,6 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap');
 @import url('https://fonts.googleapis.com/icon?family=Material+Icons');
 @import "./app/components/advanced-odontogram/advanced-odontogram.css";
+@import '@fontsource-variable/geist/wght.css';
+@import '@fontsource-variable/geist-mono/wght.css';
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -355,7 +357,7 @@ img, video, canvas, svg { max-width: 100%; }
 .ui-feature-icon--amber,
 .ui-feature-kicker--amber { color: #f59e0b; }
 .ui-feature-icon--emerald,
-.ui-feature-kicker--emerald { color: #10b981; }
+.ui-feature-kicker--emerald { color: #737373; }
 .ui-feature-icon--indigo,
 .ui-feature-kicker--indigo { color: #6366f1; }
 
@@ -378,7 +380,7 @@ img, video, canvas, svg { max-width: 100%; }
 
 .ui-feature-card-title--rose { --feature-card-accent: #f43f5e; }
 .ui-feature-card-title--amber { --feature-card-accent: #f59e0b; }
-.ui-feature-card-title--emerald { --feature-card-accent: #10b981; }
+.ui-feature-card-title--emerald { --feature-card-accent: #737373; }
 .ui-feature-card-title--indigo { --feature-card-accent: #6366f1; }
 .ui-feature-card:hover .ui-feature-card-title { color: var(--feature-card-accent); }
 
@@ -447,7 +449,7 @@ img, video, canvas, svg { max-width: 100%; }
   align-items: center;
   gap: .5rem;
   padding: .25rem .75rem;
-  color: #34d399;
+  color: #737373;
   background: #171717;
   border: 1px solid #262626;
   border-radius: 999px;
@@ -614,7 +616,7 @@ img, video, canvas, svg { max-width: 100%; }
   transition: color .18s ease;
 }
 
-.ui-category-card:hover .ui-category-title { color: #10b981; }
+.ui-category-card:hover .ui-category-title { color: #737373; }
 
 .ui-category-description {
   margin: 0;
@@ -746,7 +748,7 @@ img, video, canvas, svg { max-width: 100%; }
   justify-content: center;
   gap: .5rem;
   color: #fff;
-  background: #059669;
+  background: #737373;
   box-shadow: 0 10px 15px rgb(0 0 0 / 10%);
   cursor: pointer;
   transition: background-color .18s ease, transform .18s ease;
@@ -1203,13 +1205,13 @@ a[href*="wa.me"] {
   justify-content: center;
   gap: .65rem;
   padding: .8rem 1.2rem;
-  border: 1px solid #25d366 !important;
+  border: 1px solid var(--text-primary) !important;
   border-radius: .9rem;
-  color: #fff !important;
-  background: #25d366 !important;
+  color: var(--app-bg) !important;
+  background: var(--text-primary) !important;
   font-weight: 750;
   text-decoration: none;
-  box-shadow: 0 6px 18px rgb(37 211 102 / 20%);
+  box-shadow: none;
   transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease;
   cursor: pointer;
 }
@@ -1218,17 +1220,17 @@ a:has(app-whatsapp-icon):hover,
 .faq-contact-button:hover,
 .ui-emergency-whatsapp:hover,
 a[href*="wa.me"]:hover {
-  color: #fff !important;
-  background: #1fbd5b !important;
-  border-color: #1fbd5b !important;
-  box-shadow: 0 9px 24px rgb(37 211 102 / 28%);
+  color: var(--app-bg) !important;
+  background: var(--text-secondary) !important;
+  border-color: var(--text-secondary) !important;
+  box-shadow: none;
   transform: translateY(-1px);
 }
 button:has(app-whatsapp-icon) app-whatsapp-icon,
 a:has(app-whatsapp-icon) app-whatsapp-icon,
 button:has(app-whatsapp-icon) app-whatsapp-icon svg,
 a:has(app-whatsapp-icon) app-whatsapp-icon svg {
-  color: #fff !important;
+  color: var(--app-bg) !important;
 }
 button:has(app-whatsapp-icon):active,
 a:has(app-whatsapp-icon):active,
@@ -1242,7 +1244,7 @@ a:has(app-whatsapp-icon):focus-visible,
 .faq-contact-button:focus-visible,
 .ui-emergency-whatsapp:focus-visible,
 a[href*="wa.me"]:focus-visible {
-  outline: 3px solid rgb(37 211 102 / 45%);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 3px;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1260,8 +1262,19 @@ a[href*="wa.me"]:focus-visible {
 .stage-band .full-mouth-container,
 .stage-band .tooth-viewer-container { border: 0; border-radius: 0; box-shadow: none; }
 
-/* Labels drawn by the 3D jaw (three/jaw-scene.ts) */
+/* Dontalist-style stages: black, full-bleed 3D, hairlines. Neutral colours only; cyan appears only as light inside the 3D scene. */
+.ds-dark { --ds-bg: #050608; --ds-ink: #f4f4f5; --ds-mute: #c8c8cf; --ds-rule: #23262e; background: var(--ds-bg); color: var(--ds-ink); }
+.ds-font { font-family: 'Geist Variable', var(--font-sans); }
+.ds-font h1, .ds-font h2, .ds-font h3 { font-family: 'Geist Variable', system-ui, sans-serif; font-weight: 330; letter-spacing: -.045em; line-height: 1.02; text-wrap: balance; margin: 0; }
+.ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 24px; border: 1px solid currentColor; border-radius: 7px; background: transparent; color: inherit; font: 500 15px/1 'Geist Variable', var(--font-sans); text-decoration: none; cursor: pointer; white-space: nowrap; transition: background-color .15s, color .15s; }
+.ds-btn:hover { background: var(--ds-ink, var(--text-primary)); color: var(--ds-bg, var(--app-bg)); }
+.ds-btn--solid { background: #f4f4f5; color: #050608; border-color: #f4f4f5; }
+.ds-btn--solid:hover { opacity: .88; background: #f4f4f5; color: #050608; }
+.ds-chip { min-height: 36px; padding: 0 14px; border: 1px solid #f4f4f5; border-radius: 7px; background: transparent; color: #f4f4f5; font: 500 13px/1 'Geist Variable', var(--font-sans); cursor: pointer; }
+.ds-chip:hover { background: #f4f4f5; color: #050608; }
+.ds-stage { position: relative; overflow: clip; }
+.ds-stage > app-jaw, .ds-stage > app-implant { position: absolute; inset: 0; width: auto; height: auto; }
 .jtag[hidden] { display: none; }
-.jtag { position: absolute; left: 0; top: 0; display: grid; place-items: center; min-width: 24px; height: 24px; margin: -12px 0 0 -12px; padding: 0 6px; border-radius: 12px; background: #050506cc; border: 1px solid #ffffff44; color: #f4f4f5; font: 500 11.5px/1 system-ui, sans-serif; will-change: transform; }
+.jtag { position: absolute; left: 0; top: 0; display: grid; place-items: center; min-width: 24px; height: 24px; margin: -12px 0 0 -12px; padding: 0 6px; border-radius: 12px; background: #050506cc; border: 1px solid #ffffff44; color: #f4f4f5; font: 500 11.5px/1 'Geist Mono Variable', ui-monospace, monospace; will-change: transform; }
 .jtag--chart { border-color: var(--dot, #ffffff44); box-shadow: 0 0 0 2px #05050699; }
 .tip { position: absolute; z-index: 3; pointer-events: none; transform: translate(14px, 14px); padding: 6px 10px; background: #050506; border: 1px solid #ffffff33; color: #f4f4f5; font-size: 13px; white-space: nowrap; }

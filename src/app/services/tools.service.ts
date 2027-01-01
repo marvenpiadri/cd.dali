@@ -1036,7 +1036,7 @@ export class ToolsService {
     const actionsToAvoid: string[] = [];
 
     let urgency: 'Urgence immédiate' | 'Consultation prioritaire (24-48h)' | 'Consultation programmée' = 'Consultation programmée';
-    let urgencyColor = 'text-emerald-700 dark:text-emerald-400';
+    let urgencyColor = 'text-neutral-700 dark:text-neutral-400';
 
     if (hasSwelling) {
       urgency = 'Urgence immédiate';

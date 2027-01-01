@@ -28,8 +28,8 @@
 .tools-hub-subtitle { max-width:42rem; margin:.5rem 0 0; color:#525252; font-size:clamp(1rem,1.5vw,1.125rem); line-height:1.625; }
 .tools-hub-question-link { display:inline-flex; align-items:center; align-self:flex-start; gap:.5rem; padding:.75rem 1.25rem; border-radius:.75rem; background:#171717; color:#fff; font-size:.75rem; font-weight:700; letter-spacing:.06em; text-decoration:none; text-transform:uppercase; transition:opacity 150ms ease; }
 .tools-hub-question-link:hover { opacity:.9; }
-.tools-hub-question-link:focus-visible, .tools-hub-tab:focus-visible { outline:3px solid #10b981; outline-offset:3px; }
-.tools-hub-question-icon { color:#34d399; font-size:1rem; }
+.tools-hub-question-link:focus-visible, .tools-hub-tab:focus-visible { outline:3px solid #737373; outline-offset:3px; }
+.tools-hub-question-icon { color:#737373; font-size:1rem; }
 .tools-hub-tabs { display:flex; align-items:center; gap:.5rem; overflow-x:auto; margin-bottom:2rem; padding-bottom:1rem; border-bottom:1px solid #e5e5e5; scrollbar-width:none; }
 .tools-hub-tabs::-webkit-scrollbar { display:none; }
 .tools-hub-tab { display:inline-flex; flex:0 0 auto; align-items:center; gap:.5rem; padding:.625rem 1rem; border:0; border-radius:.75rem; font-size:.75rem; letter-spacing:.06em; text-transform:uppercase; white-space:nowrap; cursor:pointer; transition:background-color 150ms ease,color 150ms ease,box-shadow 150ms ease; }
@@ -47,7 +47,7 @@
 :host-context(.dark) .tools-hub-tab.is-inactive { background:#171717; color:#a3a3a3; }
 :host-context(.dark) .tools-hub-tab.is-inactive:hover { background:#262626; }
 :host-context(.dark) .tools-hub-question-link { background:#fff; color:#0a0a0a; }
-:host-context(.dark) .tools-hub-question-icon { color:#059669; }
+:host-context(.dark) .tools-hub-question-icon { color:#737373; }
 @media (min-width:640px) { .tools-hub-page { padding-block:4rem; } .tools-hub-title { font-size:3rem; } }
 @media (min-width:768px) { .tools-hub-heading-row { flex-direction:row; align-items:flex-end; } .tools-hub-question-link { align-self:auto; } }
 @media (prefers-reduced-motion:reduce) { .tools-hub-breadcrumb-link,.tools-hub-question-link,.tools-hub-tab { transition:none; } }

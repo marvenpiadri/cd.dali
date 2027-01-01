@@ -11,7 +11,7 @@
 }
 .odg-toolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; padding-bottom:1rem; border-bottom:1px solid var(--border-subtle,#e5e7eb); }
 .odg-title-group,.odg-inline-group { display:flex; align-items:center; gap:.75rem; }
-.odg-title-icon { display:flex; align-items:center; justify-content:center; flex:0 0 2.25rem; width:2.25rem; height:2.25rem; border-radius:.75rem; color:#059669; background:rgb(16 185 129 / 10%); font-weight:700; }
+.odg-title-icon { display:flex; align-items:center; justify-content:center; flex:0 0 2.25rem; width:2.25rem; height:2.25rem; border-radius:.75rem; color:#737373; background:rgb(115 115 115 / 10%); font-weight:700; }
 .odg-title-icon-glyph { font-size:1.25rem; }
 .odg-heading { display:flex; align-items:center; gap:.5rem; margin:0; color:var(--text-primary,#171717); font-size:1rem; font-weight:700; }
 .odg-count-chip { padding:.125rem .5rem; border-radius:999px; background:var(--surface-muted,#f3f4f6); color:var(--text-secondary,#525252); font: .75rem ui-monospace,monospace; }
@@ -46,12 +46,12 @@
 .odontogram-arch-grid--lower { padding-bottom:.5rem; }
 .tooth-cell { display:flex; flex-direction:column; align-items:center; justify-content:flex-start; align-self:stretch; min-width:38px; min-height:4.25rem; padding:.375rem; border:1px solid transparent; border-radius:.7rem; background:transparent; color:inherit; text-align:left; cursor:pointer; transition:background .16s,border-color .16s; }
 .tooth-cell:hover { background:var(--surface-muted,#f5f5f5); }
-.tooth-cell.is-selected { background:rgb(16 185 129 / 8%); border-color:#10b981; }
-.tooth-cell:focus-visible { z-index:1; outline:2px solid var(--focus-ring,#10b981); outline-offset:2px; }
+.tooth-cell.is-selected { background:rgb(115 115 115 / 8%); border-color:#737373; }
+.tooth-cell:focus-visible { z-index:1; outline:2px solid var(--focus-ring,#737373); outline-offset:2px; }
 .odg-tooth-number { color:var(--text-secondary,#404040); font:700 .75rem ui-monospace,monospace; }
 .odontogram-tooth-svg { display:block; overflow:visible; flex:0 0 auto; width:2rem; height:2rem; margin-block:.25rem; shape-rendering:geometricPrecision; filter:drop-shadow(0 1px 1px rgb(15 23 42 / 8%)); }
 .odontogram-tooth-svg .odontogram-tooth-outline { vector-effect:non-scaling-stroke; }
-.tooth-cell:focus-visible .odontogram-tooth-svg { filter:drop-shadow(0 0 2px rgb(16 185 129 / 28%)); }
+.tooth-cell:focus-visible .odontogram-tooth-svg { filter:drop-shadow(0 0 2px rgb(115 115 115 / 28%)); }
 .odontogram-tooth-outline { vector-effect:non-scaling-stroke; fill:none; stroke:#8b9a90; stroke-width:1.1; stroke-linejoin:round; transition:stroke 160ms ease,opacity 160ms ease; }
 .tooth-cell:hover .odontogram-tooth-outline,.tooth-cell:focus-visible .odontogram-tooth-outline { stroke:#6ebd86; stroke-width:1.8; }
 .odontogram-surface { cursor:pointer; vector-effect:non-scaling-stroke; stroke-linejoin:round; transition:opacity .16s ease,fill .16s ease; }
@@ -80,9 +80,9 @@
 .odg-statistics { display:flex; align-items:center; justify-content:flex-end; gap:.75rem; font-size:.75rem; }
 .odg-statistic { min-width:0; text-align:right; }
 .odg-statistic-label { color:var(--text-muted,#a3a3a3); font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; }
-.odg-statistic-label--healthy { color:#10b981; }
+.odg-statistic-label--healthy { color:#737373; }
 .odg-statistic-value { color:var(--text-primary,#171717); font:700 .875rem ui-monospace,monospace; }
-.odg-statistic-value--healthy { color:#059669; }
+.odg-statistic-value--healthy { color:#737373; }
 .odg-statistic-divider { width:1px; height:2rem; flex:0 0 1px; background:var(--border-subtle,#d4d4d8); }
 .dark .odontogram-wrapper { color:var(--text-primary,#f5f5f5); }
 .dark .odg-count-chip,.dark .odg-numbering-switch { background:#262626; }
@@ -122,8 +122,8 @@
 .dark .odg-condition-badge--caries { background:#450a0a; color:#fca5a5; border-color:#7f1d1d; }
 .dark .odg-condition-badge--composite { background:#172554; color:#93c5fd; border-color:#1e40af; }
 .dark .odg-condition-badge--crown { background:#451a03; color:#fcd34d; border-color:#78350f; }
-.dark .odg-condition-badge--implant { background:#042f2e; color:#5eead4; border-color:#115e59; }
+.dark .odg-condition-badge--implant { background:#042f2e; color:#737373; border-color:#115e59; }
 .dark .odg-condition-badge--endo { background:#2e1065; color:#c4b5fd; border-color:#5b21b6; }
 .dark .odg-condition-badge--veneer { background:#500724; color:#f9a8d4; border-color:#9d174d; }
 .dark .odg-condition-badge--missing { background:#262626; color:#d4d4d4; border-color:#404040; }
-.dark .odg-condition-badge--healthy { background:#022c22; color:#6ee7b7; border-color:#065f46; }
+.dark .odg-condition-badge--healthy { background:#022c22; color:#737373; border-color:#065f46; }

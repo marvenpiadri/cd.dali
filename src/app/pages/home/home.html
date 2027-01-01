@@ -1,85 +1,91 @@
-<!-- Intro: the jaw is the page -->
-<section class="intro" aria-labelledby="intro-title">
-  <app-jaw class="intro-jaw" [hero]="true" [shift]="true" [names]="states()" [tooth]="'h2Tooth' | translate" [label]="'h2PresTitle' | translate" />
-  <div class="intro-copy">
-    <p class="intro-place">{{ 'brandName' | translate }} · {{ 'cityLocation' | translate }}</p>
-    <h1 id="intro-title">{{ 'h2Title' | translate }}</h1>
-    <p class="intro-lead">{{ 'h2Lead' | translate }}</p>
-    <div class="intro-actions">
-      <button type="button" class="btn-cta" (click)="openWhatsAppGeneral()">
+<!-- Opening stage: the charted jaw fills the screen -->
+<section class="stage ds-stage ds-dark ds-font" aria-labelledby="h1">
+  <app-jaw [hero]="true" [shift]="true" [auto]="spin()" [names]="states()" [tooth]="'h2Tooth' | translate" [label]="'h2Example' | translate" />
+  <div class="stage-copy">
+    <h1 id="h1">{{ 'h2Title' | translate }}</h1>
+    <p class="place">{{ 'brandName' | translate }} · {{ 'cityLocation' | translate }}</p>
+    <p class="lead">{{ 'h2Lead' | translate }}</p>
+    <div class="cta">
+      <button type="button" class="ds-btn ds-btn--solid" (click)="openWhatsAppGeneral()">
         <app-whatsapp-icon [size]="18" />
         <span>{{ 'btnWhatsApp' | translate }}</span>
       </button>
-      <a class="btn-line" [href]="'tel:' + clinic.phone">{{ 'h2VisitCall' | translate }} {{ clinic.phone }}</a>
+      <a class="ds-btn" [href]="'tel:' + clinic.phone">{{ 'h2VisitCall' | translate }} {{ clinic.phone }}</a>
     </div>
   </div>
-  <p class="intro-hint" aria-hidden="true">{{ 'h2Drag' | translate }}</p>
-</section>
-
-<!-- Mouth-health presentation: one jaw, five states, driven by scrolling -->
-<section class="pres" aria-labelledby="pres-title">
-  <div class="pres-stage" aria-hidden="false">
-    <app-jaw [step]="step()" [auto]="false" [names]="states()" [tooth]="'h2Tooth' | translate" [label]="'h2PresTitle' | translate" />
-    <ol class="pres-dots" aria-hidden="true">
-      @for (s of steps; track s) {
-        <li [class.on]="step() === s"></li>
-      }
-    </ol>
-  </div>
-  <div class="pres-text">
-    <header class="pres-head">
-      <p class="kicker">{{ 'h2PresKicker' | translate }}</p>
-      <h2 id="pres-title">{{ 'h2PresTitle' | translate }}</h2>
-    </header>
-    @for (s of steps; track s) {
-      <article class="pres-step" [attr.data-step]="s" [class.on]="step() === s">
-        <h3>{{ 'h2S' + s + 'T' | translate }}</h3>
-        <p>{{ 'h2S' + s + 'D' | translate }}</p>
-      </article>
+  <div class="hint">
+    <span>{{ 'h2Drag' | translate }}</span>
+    @if (motion()) {
+      <button type="button" class="ds-chip" [attr.aria-pressed]="!spin()" (click)="spin.set(!spin())">{{ (spin() ? 'h2Stop' : 'h2Start') | translate }}</button>
     }
   </div>
 </section>
 
-<!-- Treatments explained -->
-<section class="care" aria-labelledby="care-title">
-  <div class="care-head">
+<!-- Reel: four views of the same jaw, stepped with the arrows, the keys or a swipe -->
+<section class="reel ds-stage ds-dark ds-font" id="reel" aria-labelledby="reel-h" tabindex="-1" (keydown)="key($event)">
+  <app-jaw [step]="step()" [auto]="false" [names]="states()" [tooth]="'h2Tooth' | translate" [label]="'h2Example' | translate" />
+  <div class="reel-head">
+    <h2 id="reel-h">{{ 'h2PresTitle' | translate }}</h2>
+    <p>{{ 'h2PresKicker' | translate }}</p>
+  </div>
+  <div class="reel-ctl" role="group" [attr.aria-label]="'h2PresKicker' | translate">
+    <button type="button" class="ds-chip" [attr.aria-label]="'h2Prev' | translate" (click)="go(step() - 1)">←</button>
+    <button type="button" class="ds-chip" [attr.aria-label]="'h2Next' | translate" (click)="go(step() + 1)">→</button>
+    <span class="count">{{ step() + 1 }} / {{ steps.length }}</span>
+  </div>
+  <div class="reel-copy" aria-live="polite" (pointerdown)="swipeStart($event)" (pointerup)="swipeEnd($event)">
+    <h3>{{ 'h2S' + step() + 'T' | translate }}</h3>
+    <p>{{ 'h2S' + step() + 'D' | translate }}</p>
+  </div>
+  <ul class="legend" [class.on]="step() >= 2">
+    @for (s of stateKeys; track s) {
+      <li><i [style.background]="dots[s]"></i>{{ 'h2St_' + s | translate }}</li>
+    }
+  </ul>
+  <p class="demo">{{ 'h2Example' | translate }}</p>
+</section>
+
+<!-- Treatments -->
+<section class="band" aria-labelledby="care-title">
+  <div class="wrap head">
     <h2 id="care-title">{{ 'h2CareTitle' | translate }}</h2>
     <p>{{ 'h2CareLead' | translate }}</p>
   </div>
-  <ul class="care-list">
+  <ul class="wrap care-list">
     @for (c of care; track c.slug) {
       <li>
-        <a [routerLink]="['/atlas', c.slug]">
-          <span>{{ c.key | translate }}</span>
-          <span class="material-icons" aria-hidden="true">arrow_forward</span>
-        </a>
+        <a [routerLink]="['/atlas', c.slug]"><span>{{ c.key | translate }}</span><span aria-hidden="true">→</span></a>
       </li>
     }
   </ul>
 </section>
 
 <!-- Visit -->
-<section class="visit" aria-labelledby="visit-title">
-  <div class="visit-info">
-    <h2 id="visit-title">{{ 'h2VisitTitle' | translate }}</h2>
-    <dl>
-      <div><dt>{{ 'h2Doctors' | translate }}</dt><dd>@for (d of clinic.doctors; track d.id) {<span>{{ d.name }}</span>}</dd></div>
-      <div><dt>{{ 'navClinic' | translate }}</dt><dd>{{ 'clinicAddress' | translate }}</dd></div>
-      <div><dt>{{ 'h2VisitCall' | translate }}</dt><dd><a [href]="'tel:' + clinic.phone">{{ clinic.phone }}</a></dd></div>
-      <div><dt>{{ 'h2Hours' | translate }}</dt><dd>{{ 'openingHours' | translate }}</dd></div>
-    </dl>
+<section class="band band--soft" aria-labelledby="visit-title">
+  <div class="wrap visit">
+    <div class="visit-info">
+      <h2 id="visit-title">{{ 'h2VisitTitle' | translate }}</h2>
+      <dl>
+        <div><dt>{{ 'h2Doctors' | translate }}</dt><dd>@for (d of clinic.doctors; track d.id) {<span>{{ d.name }}</span>}</dd></div>
+        <div><dt>{{ 'navClinic' | translate }}</dt><dd>{{ 'clinicAddress' | translate }}</dd></div>
+        <div><dt>{{ 'h2VisitCall' | translate }}</dt><dd><a [href]="'tel:' + clinic.phone">{{ clinic.phone }}</a></dd></div>
+        <div><dt>{{ 'h2Hours' | translate }}</dt><dd>{{ 'openingHours' | translate }}</dd></div>
+      </dl>
+    </div>
+    <app-clinic-map class="visit-map" />
   </div>
-  <app-clinic-map class="visit-map" />
 </section>
 
 <app-faq-accordion (openWhatsApp)="openWhatsAppGeneral()"></app-faq-accordion>
 
 <!-- Emergency -->
-<section class="urgent" aria-labelledby="urgent-title">
-  <h2 id="urgent-title">{{ 'emergencyTitle' | translate }}</h2>
-  <p>{{ 'emergencyDesc' | translate }}</p>
-  <button type="button" class="btn-cta" (click)="openWhatsAppEmergency()">
-    <app-whatsapp-icon [size]="18" />
-    <span>{{ 'btnWhatsApp' | translate }}</span>
-  </button>
+<section class="urgent ds-dark ds-font" aria-labelledby="urgent-title">
+  <div class="wrap">
+    <h2 id="urgent-title">{{ 'emergencyTitle' | translate }}</h2>
+    <p>{{ 'emergencyDesc' | translate }}</p>
+    <button type="button" class="ds-btn ds-btn--solid" (click)="openWhatsAppEmergency()">
+      <app-whatsapp-icon [size]="18" />
+      <span>{{ 'btnWhatsApp' | translate }}</span>
+    </button>
+  </div>
 </section>

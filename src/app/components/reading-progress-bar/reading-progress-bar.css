@@ -34,13 +34,13 @@
 .reading-progress-fill {
   height: 100%;
   border-radius: 0 9999px 9999px 0;
-  background: linear-gradient(to right, #10b981, #2dd4bf, #34d399);
+  background: linear-gradient(to right, #737373, #737373, #737373);
   box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
   transition: width .15s ease-out;
 }
 
 .dark .reading-progress-fill {
-  background: linear-gradient(to right, #34d399, #5eead4, #6ee7b7);
+  background: linear-gradient(to right, #737373, #737373, #737373);
 }
 
 .reading-progress-floating {
@@ -79,7 +79,7 @@
   width: .5rem;
   height: .5rem;
   border-radius: 50%;
-  background: #34d399;
+  background: #737373;
   animation: progressDotPulse 2s cubic-bezier(.4, 0, .6, 1) infinite;
 }
 
@@ -99,7 +99,7 @@
   transition: background-color .18s ease;
 }
 
-.reading-progress-top-button:hover { background: #059669; }
+.reading-progress-top-button:hover { background: #737373; }
 .reading-progress-top-icon { font-size: 1.125rem; }
 
 @keyframes progressDotPulse {

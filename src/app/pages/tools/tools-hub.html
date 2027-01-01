@@ -57,7 +57,7 @@
       <!-- 1. PAGE TITLE & SHORT EXPLANATION (Hero Hierarchy Step 1) -->
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div class="max-w-3xl">
-          <span class="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
+          <span class="text-xs font-bold uppercase tracking-widest text-neutral-600 dark:text-neutral-400">
             {{ 'fdiClinicalStandard' | translate }}
           </span>
           <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-950 dark:text-white mt-1">
@@ -97,7 +97,7 @@
           <div class="pb-4 border-b border-neutral-200 dark:border-neutral-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <div class="flex items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-md text-xs font-mono font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-mono font-bold bg-neutral-500/10 text-neutral-600 dark:text-neutral-400 border border-neutral-500/20">
                   Dent #{{ selectedTooth().fdiNumber }}
                 </span>
                 <span class="text-xs text-neutral-500 dark:text-neutral-400 font-mono">
@@ -131,14 +131,14 @@
 
           <!-- Surface Interaction Status (if surface clicked) -->
           @if (selectedSurfaceInfo()) {
-            <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/50 flex items-center justify-between text-xs">
+            <div class="p-3 rounded-xl bg-neutral-50 dark:bg-neutral-950/30 border border-neutral-200 dark:border-neutral-800/50 flex items-center justify-between text-xs">
               <div class="flex items-center gap-2">
-                <span class="material-icons text-emerald-600 dark:text-emerald-400 text-sm">touch_app</span>
+                <span class="material-icons text-neutral-600 dark:text-neutral-400 text-sm">touch_app</span>
                 <span class="text-neutral-700 dark:text-neutral-300">
-                  Surface inspectée : <strong class="text-emerald-700 dark:text-emerald-300">{{ selectedSurfaceInfo()?.label }}</strong>
+                  Surface inspectée : <strong class="text-neutral-700 dark:text-neutral-300">{{ selectedSurfaceInfo()?.label }}</strong>
                 </span>
               </div>
-              <span class="px-2 py-0.5 rounded text-[10px] uppercase font-mono font-bold bg-emerald-500/20 text-emerald-700 dark:text-emerald-300">
+              <span class="px-2 py-0.5 rounded text-[10px] uppercase font-mono font-bold bg-neutral-500/20 text-neutral-700 dark:text-neutral-300">
                 {{ selectedSurfaceInfo()?.condition }}
               </span>
             </div>
@@ -177,7 +177,7 @@
           <div class="pt-3 border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-between">
             <a 
               [routerLink]="['/encyclopedia', 'anatomy', 'tooth-anatomy']"
-              class="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1">
+              class="text-xs font-bold text-neutral-600 dark:text-neutral-400 hover:underline flex items-center gap-1">
               <span>Consulter l'article anatomie de référence</span>
               <span class="material-icons text-sm">arrow_forward</span>
             </a>
@@ -231,7 +231,7 @@
                 <div class="flex items-center justify-between">
                   <span class="text-sm font-bold text-neutral-900 dark:text-white">{{ sym.label }}</span>
                   @if (isSymptomSelected(sym.id)) {
-                    <span class="material-icons text-emerald-500 text-base">check_circle</span>
+                    <span class="material-icons text-neutral-500 text-base">check_circle</span>
                   }
                 </div>
                 <p class="text-xs text-neutral-500 mt-0.5">{{ sym.description }}</p>
@@ -289,7 +289,7 @@
           @if (symptomAssessment().actionsToDo.length > 0) {
             <div class="pt-4 border-t border-neutral-100 dark:border-neutral-800 space-y-4">
               <div>
-                <h5 class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-2 flex items-center gap-1.5">
+                <h5 class="text-xs font-bold uppercase tracking-wider text-neutral-700 dark:text-neutral-400 mb-2 flex items-center gap-1.5">
                   <span class="material-icons text-sm">check</span>
                   <span>Ce qu'il est recommandé de faire :</span>
                 </h5>
@@ -323,7 +323,7 @@
               target="_blank"
               rel="noopener noreferrer" 
               class="w-full inline-flex items-center justify-center gap-2 py-3.5 bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 rounded-xl text-xs font-bold uppercase tracking-wider hover:opacity-90 transition-all shadow-md">
-              <span class="material-icons text-emerald-400 dark:text-emerald-600 text-base">chat</span>
+              <span class="material-icons text-neutral-400 dark:text-neutral-600 text-base">chat</span>
               <span>Prendre avis médical sur WhatsApp</span>
             </a>
           </div>
@@ -379,7 +379,7 @@
               <!-- Actions immediates -->
               <div class="space-y-3 pt-3 border-t border-neutral-100 dark:border-neutral-800">
                 <div>
-                  <strong class="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider block mb-1">
+                  <strong class="text-xs font-bold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block mb-1">
                     Gestes immédiats recommandés :
                   </strong>
                   <ul class="text-xs text-neutral-700 dark:text-neutral-300 space-y-1.5 pl-4 list-disc">
@@ -409,7 +409,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 class="w-full inline-flex items-center justify-center gap-2 py-3 bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 rounded-xl text-xs font-bold uppercase tracking-wider hover:opacity-90 transition-all">
-                <app-whatsapp-icon [size]="16" extraClass="text-emerald-400 dark:text-emerald-600" />
+                <app-whatsapp-icon [size]="16" extraClass="text-neutral-400 dark:text-neutral-600" />
                 <span>Signaler l'urgence au cabinet</span>
               </a>
             </div>
@@ -444,7 +444,7 @@
           <span class="text-xs font-mono uppercase tracking-widest text-neutral-600 dark:text-neutral-400 block mb-1">
             Quadrant Actuel (30s)
           </span>
-          <h3 class="text-xl sm:text-2xl font-black text-emerald-400">
+          <h3 class="text-xl sm:text-2xl font-black text-neutral-400">
             {{ currentQuadrantName() }}
           </h3>
         </div>
@@ -559,7 +559,7 @@
         <div class="p-6 rounded-2xl bg-neutral-50 dark:bg-neutral-950/60 border border-neutral-200 dark:border-neutral-800 space-y-4">
           <div class="flex items-center justify-between">
             <span 
-              [class]="currentStage().phase === 'primary' ? 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300' : currentStage().phase === 'mixed' ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300' : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'"
+              [class]="currentStage().phase === 'primary' ? 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300' : currentStage().phase === 'mixed' ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300' : 'bg-neutral-100 text-neutral-800 dark:bg-neutral-950 dark:text-neutral-300'"
               class="px-2.5 py-1 rounded text-[10px] font-bold uppercase tracking-wider">
               Phase : {{ currentStage().phase === 'primary' ? 'Dents de lait' : currentStage().phase === 'mixed' ? 'Denture mixte' : 'Denture définitive' }}
             </span>
@@ -655,7 +655,7 @@
               <div class="h-8 w-[1px] bg-neutral-100 dark:bg-neutral-800"></div>
               <div>
                 <span class="text-[10px] uppercase font-mono text-neutral-600 dark:text-neutral-400 block">Universel USA</span>
-                <span class="text-2xl font-black text-emerald-400">{{ conv.universal }}</span>
+                <span class="text-2xl font-black text-neutral-400">{{ conv.universal }}</span>
               </div>
               <div class="h-8 w-[1px] bg-neutral-100 dark:bg-neutral-800"></div>
               <div>

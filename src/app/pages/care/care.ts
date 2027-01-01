@@ -1,4 +1,4 @@
-import {ChangeDetectionStrategy, Component, ElementRef, OnDestroy, afterNextRender, computed, inject, signal} from '@angular/core';
+import {ChangeDetectionStrategy, Component, afterNextRender, computed, inject, signal} from '@angular/core';
 import {toSignal} from '@angular/core/rxjs-interop';
 import {ActivatedRoute, Router, RouterLink} from '@angular/router';
 import {map} from 'rxjs';
@@ -36,10 +36,9 @@ export const CARE: Care[] = [
   templateUrl: './care.html',
   styleUrl: './care.css',
 })
-export class CareComponent implements OnDestroy {
+export class CareComponent {
   private clinic = inject(ClinicService);
   private i18n = inject(TranslationService);
-  private host = inject<ElementRef<HTMLElement>>(ElementRef);
   readonly all = CARE;
   /** Labels the 3D jaw shows for each tooth state, in the current language. */
   readonly states = computed(() => Object.fromEntries((['caries', 'filling', 'crown', 'implant', 'rootcanal', 'missing'] as const).map((k) => [k, this.i18n.translate('h2St_' + k)])) as Record<ToothState, string>);
@@ -53,29 +52,27 @@ export class CareComponent implements OnDestroy {
   readonly jawStep = computed(() => (this.care()?.focus === 'jaw' ? [1, 2, 3][this.step()] ?? 2 : 2));
   readonly toothFocus = computed(() => { const f = this.care()?.focus; return typeof f === 'number' && this.step() > 0 ? f : null; });
   readonly indexes = computed(() => Array.from({length: this.care()?.steps ?? 0}, (_, i) => i));
-  private io?: IntersectionObserver;
 
   constructor() {
     const router = inject(Router);
     afterNextRender(() => {
       if (!this.care()) void router.navigateByUrl('/', {replaceUrl: true});
-      this.io = new IntersectionObserver(
-        (entries) => entries.forEach((e) => e.isIntersecting && this.step.set(Number((e.target as HTMLElement).dataset['step']))),
-        {rootMargin: '-45% 0px -45% 0px'},
-      );
-      this.observe();
     });
   }
 
-  /** Steps are re-rendered when the route param changes; observe the new nodes. */
-  observe() {
-    this.step.set(0);
-    this.io?.disconnect();
-    queueMicrotask(() => this.host.nativeElement.querySelectorAll('[data-step]').forEach((n) => this.io?.observe(n)));
+  private swipeX = 0;
+  go(i: number) {
+    const n = this.indexes().length;
+    this.step.set(((i % n) + n) % n);
   }
-
-  ngOnDestroy() {
-    this.io?.disconnect();
+  swipeStart(e: PointerEvent) { this.swipeX = e.clientX; }
+  swipeEnd(e: PointerEvent) {
+    const dx = e.clientX - this.swipeX;
+    if (Math.abs(dx) > 40) this.go(this.step() + (dx < 0 ? 1 : -1));
+  }
+  key(e: KeyboardEvent) {
+    if (e.key === 'ArrowRight') this.go(this.step() + 1);
+    else if (e.key === 'ArrowLeft') this.go(this.step() - 1);
   }
 
   openWhatsApp() {
