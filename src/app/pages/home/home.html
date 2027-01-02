@@ -1,384 +1,91 @@
-<main class="home-main">
-  
-  <!-- HERO SECTION: High-Contrast Authority -->
-  <section class="home-hero ui-section">
-
-    <div class="home-hero-inner ui-container">
-      <div class="home-hero-layout">
-        
-        <!-- Left Narrative Column -->
-        <div class="home-hero-copy">
-          
-          <div class="home-hero-badge">
-            <span>{{ 'brandName' | translate }} • {{ 'cityLocation' | translate }}</span>
-          </div>
-
-          <h1 class="home-hero-title">
-            {{ 'brandTagline' | translate }}.
-          </h1>
-
-          <p class="home-hero-description">
-            {{ 'heroDescription' | translate }}
-          </p>
-
-          <!-- CTAs with strictly balanced proportions -->
-          <div class="home-hero-actions">
-            <button
-              type="button"
-              (click)="openWhatsAppGeneral()"
-              class="btn-primary home-contact-primary">
-              <app-whatsapp-icon [size]="19" />
-              <span>{{ 'btnWhatsApp' | translate }}</span>
-            </button>
-
-            <a
-              routerLink="/clinic"
-              class="btn-secondary home-contact-secondary">
-              <span>{{ 'navClinic' | translate }}</span>
-              <span class="material-icons home-hero-arrow" aria-hidden="true">arrow_forward</span>
-            </a>
-          </div>
-
-          <!-- Trust Markers -->
-          <div class="home-hero-stats">
-            <div>
-              <div class="home-hero-stat-value">2</div>
-              <div class="home-hero-stat-label">{{ 'statPratitioners' | translate }}</div>
-            </div>
-            <div>
-              <div class="home-hero-stat-value">3D</div>
-              <div class="home-hero-stat-label">{{ 'stat3DTools' | translate }}</div>
-            </div>
-            <div>
-              <div class="home-hero-stat-value">100%</div>
-              <div class="home-hero-stat-label">{{ 'statTransparency' | translate }}</div>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Right Visual Showcase: Compact 3D Tooth Teaser Preview Card -->
-        <div class="home-hero-visual">
-          <div class="home-hero-preview">
-            <app-compact-tooth-preview
-              [fdi]="46"
-              [title]="'heroToothTitle' | translate"
-              badgeLabel="Micro-CT #46"
-              [ctaText]="'heroToothCta' | translate"
-              [ctaLink]="['/atlas']"
-              [showDetailsCta]="true"
-              [stage]="true">
-            </app-compact-tooth-preview>
-          </div>
-        </div>
-
-      </div>
+<!-- Opening stage: the charted jaw fills the screen -->
+<section class="stage ds-stage ds-dark ds-font" aria-labelledby="h1">
+  <app-jaw [hero]="true" [shift]="true" [auto]="spin()" [names]="states()" [tooth]="'h2Tooth' | translate" [label]="'h2Example' | translate" />
+  <div class="stage-copy">
+    <h1 id="h1">{{ 'h2Title' | translate }}</h1>
+    <p class="place">{{ 'brandName' | translate }} · {{ 'cityLocation' | translate }}</p>
+    <p class="lead">{{ 'h2Lead' | translate }}</p>
+    <div class="cta">
+      <button type="button" class="ds-btn ds-btn--solid" (click)="openWhatsAppGeneral()">
+        <app-whatsapp-icon [size]="18" />
+        <span>{{ 'btnWhatsApp' | translate }}</span>
+      </button>
+      <a class="ds-btn" [href]="'tel:' + clinic.phone">{{ 'h2VisitCall' | translate }} {{ clinic.phone }}</a>
     </div>
-  </section>
+  </div>
+  <div class="hint">
+    <span>{{ 'h2Drag' | translate }}</span>
+    @if (motion()) {
+      <button type="button" class="ds-chip" [attr.aria-pressed]="!spin()" (click)="spin.set(!spin())">{{ (spin() ? 'h2Stop' : 'h2Start') | translate }}</button>
+    }
+  </div>
+</section>
 
-  <!-- SECTION 2: 3D Interactive Lab Teaser & Ad for Atlas -->
-  <section class="ui-section home-location-section">
-    <div class="ui-container">
-      
-      <div class="ui-feature-layout">
-        
-        <div class="ui-feature-copy">
-          <div class="ui-feature-badge">
-            <span class="material-icons ui-section-badge-icon">view_in_ar</span>
-            <span>{{ 'visualTechBadge' | translate }}</span>
-          </div>
+<!-- Reel: four views of the same jaw, stepped with the arrows, the keys or a swipe -->
+<section class="reel ds-stage ds-dark ds-font" id="reel" aria-labelledby="reel-h" tabindex="-1" (keydown)="key($event)">
+  <app-jaw [step]="step()" [auto]="false" [names]="states()" [tooth]="'h2Tooth' | translate" [label]="'h2Example' | translate" />
+  <div class="reel-head">
+    <h2 id="reel-h">{{ 'h2PresTitle' | translate }}</h2>
+    <p>{{ 'h2PresKicker' | translate }}</p>
+  </div>
+  <div class="reel-ctl" role="group" [attr.aria-label]="'h2PresKicker' | translate">
+    <button type="button" class="ds-chip" [attr.aria-label]="'h2Prev' | translate" (click)="go(step() - 1)">←</button>
+    <button type="button" class="ds-chip" [attr.aria-label]="'h2Next' | translate" (click)="go(step() + 1)">→</button>
+    <span class="count">{{ step() + 1 }} / {{ steps.length }}</span>
+  </div>
+  <div class="reel-copy" aria-live="polite" (pointerdown)="swipeStart($event)" (pointerup)="swipeEnd($event)">
+    <h3>{{ 'h2S' + step() + 'T' | translate }}</h3>
+    <p>{{ 'h2S' + step() + 'D' | translate }}</p>
+  </div>
+  <ul class="legend" [class.on]="step() >= 2">
+    @for (s of stateKeys; track s) {
+      <li><i [style.background]="dots[s]"></i>{{ 'h2St_' + s | translate }}</li>
+    }
+  </ul>
+  <p class="demo">{{ 'h2Example' | translate }}</p>
+</section>
 
-          <h2 class="ui-feature-title">
-            {{ 'interactive3DTitle' | translate }}
-          </h2>
+<!-- Treatments -->
+<section class="band" aria-labelledby="care-title">
+  <div class="wrap head">
+    <h2 id="care-title">{{ 'h2CareTitle' | translate }}</h2>
+    <p>{{ 'h2CareLead' | translate }}</p>
+  </div>
+  <ul class="wrap care-list">
+    @for (c of care; track c.slug) {
+      <li>
+        <a [routerLink]="['/atlas', c.slug]"><span>{{ c.key | translate }}</span><span aria-hidden="true">→</span></a>
+      </li>
+    }
+  </ul>
+</section>
 
-          <p class="ui-feature-description">
-            {{ 'interactive3DSubtitle' | translate }}
-          </p>
-
-          <div class="ui-feature-points">
-            <div class="ui-feature-point">
-              <span class="ui-feature-point-number">1</span>
-              <span>{{ 'visualPoint1' | translate }}</span>
-            </div>
-            <div class="ui-feature-point">
-              <span class="ui-feature-point-number">2</span>
-              <span>{{ 'visualPoint2' | translate }}</span>
-            </div>
-            <div class="ui-feature-point">
-              <span class="ui-feature-point-number">3</span>
-              <span>{{ 'visualPoint3' | translate }}</span>
-            </div>
-          </div>
-
-          <div class="ui-feature-actions">
-            <a 
-              routerLink="/tools" 
-              class="btn-primary ui-feature-cta">
-              <span>{{ 'open3DWorkshop' | translate }}</span>
-              <span class="material-icons ui-feature-arrow">arrow_forward</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Right Feature Bento Grid Highlighting 3D Modules -->
-        <div class="ui-feature-cards">
-          
-          <a 
-            routerLink="/atlas/tooth-decay"
-            class="ui-feature-card ui-feature-card--rose">
-            <div>
-              <div class="ui-feature-icon ui-feature-icon--rose">
-                <span class="material-icons ui-feature-icon-glyph">coronavirus</span>
-              </div>
-              <div class="ui-feature-kicker ui-feature-kicker--rose">
-                {{ 'cardStagesCaries' | translate }}
-              </div>
-              <h3 class="ui-feature-card-title ui-feature-card-title--rose">
-                {{ 'cardTitleCaries' | translate }}
-              </h3>
-              <p class="ui-feature-card-description">
-                {{ 'cardDescCaries' | translate }}
-              </p>
-            </div>
-            <div class="ui-feature-card-footer">
-              <span>{{ 'launchSimulator' | translate }}</span>
-              <span class="material-icons ui-feature-card-arrow">arrow_forward</span>
-            </div>
-          </a>
-
-          <a 
-            routerLink="/atlas/root-canal"
-            class="ui-feature-card ui-feature-card--amber">
-            <div>
-              <div class="ui-feature-icon ui-feature-icon--amber">
-                <span class="material-icons ui-feature-icon-glyph">architecture</span>
-              </div>
-              <div class="ui-feature-kicker ui-feature-kicker--amber">
-                {{ 'cardStagesEndo' | translate }}
-              </div>
-              <h3 class="ui-feature-card-title ui-feature-card-title--amber">
-                {{ 'cardTitleEndo' | translate }}
-              </h3>
-              <p class="ui-feature-card-description">
-                {{ 'cardDescEndo' | translate }}
-              </p>
-            </div>
-            <div class="ui-feature-card-footer">
-              <span>{{ 'launchSimulator' | translate }}</span>
-              <span class="material-icons ui-feature-card-arrow">arrow_forward</span>
-            </div>
-          </a>
-
-          <a 
-            routerLink="/atlas/dental-implant"
-            class="ui-feature-card ui-feature-card--emerald">
-            <div>
-              <div class="ui-feature-icon ui-feature-icon--emerald">
-                <span class="material-icons ui-feature-icon-glyph">hardware</span>
-              </div>
-              <div class="ui-feature-kicker ui-feature-kicker--emerald">
-                {{ 'cardStagesImplant' | translate }}
-              </div>
-              <h3 class="ui-feature-card-title ui-feature-card-title--emerald">
-                {{ 'cardTitleImplant' | translate }}
-              </h3>
-              <p class="ui-feature-card-description">
-                {{ 'cardDescImplant' | translate }}
-              </p>
-            </div>
-            <div class="ui-feature-card-footer">
-              <span>{{ 'launchSimulator' | translate }}</span>
-              <span class="material-icons ui-feature-card-arrow">arrow_forward</span>
-            </div>
-          </a>
-
-          <a 
-            routerLink="/atlas/wisdom-teeth"
-            class="ui-feature-card ui-feature-card--indigo">
-            <div>
-              <div class="ui-feature-icon ui-feature-icon--indigo">
-                <span class="material-icons ui-feature-icon-glyph">water_drop</span>
-              </div>
-              <div class="ui-feature-kicker ui-feature-kicker--indigo">
-                {{ 'cardStagesPerio' | translate }}
-              </div>
-              <h3 class="ui-feature-card-title ui-feature-card-title--indigo">
-                {{ 'cardTitlePerio' | translate }}
-              </h3>
-              <p class="ui-feature-card-description">
-                {{ 'cardDescPerio' | translate }}
-              </p>
-            </div>
-            <div class="ui-feature-card-footer">
-              <span>{{ 'launchSimulator' | translate }}</span>
-              <span class="material-icons ui-feature-card-arrow">arrow_forward</span>
-            </div>
-          </a>
-
-        </div>
-
-      </div>
-
+<!-- Visit -->
+<section class="band band--soft" aria-labelledby="visit-title">
+  <div class="wrap visit">
+    <div class="visit-info">
+      <h2 id="visit-title">{{ 'h2VisitTitle' | translate }}</h2>
+      <dl>
+        <div><dt>{{ 'h2Doctors' | translate }}</dt><dd>@for (d of clinic.doctors; track d.id) {<span>{{ d.name }}</span>}</dd></div>
+        <div><dt>{{ 'navClinic' | translate }}</dt><dd>{{ 'clinicAddress' | translate }}</dd></div>
+        <div><dt>{{ 'h2VisitCall' | translate }}</dt><dd><a [href]="'tel:' + clinic.phone">{{ clinic.phone }}</a></dd></div>
+        <div><dt>{{ 'h2Hours' | translate }}</dt><dd>{{ 'openingHours' | translate }}</dd></div>
+      </dl>
     </div>
-  </section>
+    <app-clinic-map class="visit-map" />
+  </div>
+</section>
 
-  <!-- SECTION 2.5: the jaw is the section itself, not a boxed widget -->
-  <section class="home-stage" aria-labelledby="jaw-stage-title">
-    <app-jawline-3d-viewer class="home-stage-model" [embedded]="true"></app-jawline-3d-viewer>
-    <div class="home-stage-head ui-container">
-      <div class="ui-section-badge">
-        <span class="material-icons ui-section-badge-icon" aria-hidden="true">scatter_plot</span>
-        <span>{{ 'jawScannerBadge' | translate }}</span>
-      </div>
-      <h2 id="jaw-stage-title" class="home-stage-title">{{ 'jawScannerTitle' | translate }}</h2>
-      <p class="home-stage-text">{{ 'jawScannerSubtitle' | translate }}</p>
-    </div>
-  </section>
+<app-faq-accordion (openWhatsApp)="openWhatsAppGeneral()"></app-faq-accordion>
 
-  <!-- SECTION 4: Real-Time Interactive Map & Location -->
-  <section class="ui-section ui-section--spacious home-map-section">
-    <div class="ui-container">
-      
-      <div class="ui-section-heading">
-        <span class="ui-section-eyebrow">
-          {{ 'btnDirections' | translate }}
-        </span>
-        <h2 class="ui-heading-title">
-          {{ 'liveMapTitle' | translate }}
-        </h2>
-        <p class="ui-heading-description">
-          {{ 'liveMapSubtitle' | translate }}
-        </p>
-      </div>
-
-      <!-- The Live Map Component -->
-      <app-clinic-map class="flush" />
-
-    </div>
-  </section>
-
-  <!-- SECTION 5: Encyclopedia Categories Grid -->
-  <section class="ui-section home-learning-section">
-    <div class="ui-container">
-      
-      <div class="ui-learning-header">
-        <div class="ui-learning-heading-copy">
-          <span class="ui-section-eyebrow">
-            {{ 'brandName' | translate }}
-          </span>
-          <h2 class="ui-heading-title">
-            {{ 'homeDomainsTitle' | translate }}
-          </h2>
-        </div>
-        <a 
-          routerLink="/atlas/inside-a-tooth" 
-          class="ui-learning-cta">
-          <span>{{ 'guided3DExperience' | translate }}</span>
-          <span class="material-icons ui-learning-arrow">arrow_forward</span>
-        </a>
-      </div>
-
-      <div class="ui-category-grid">
-        
-        <a 
-          routerLink="/atlas/tooth-decay"
-          class="ui-category-card">
-          <div class="ui-category-icon">
-            <span class="material-icons">biotech</span>
-          </div>
-          <h3 class="ui-category-title">
-            {{ 'conditions' | translate }}
-          </h3>
-          <p class="ui-category-description">
-            {{ 'cardDescCaries' | translate }}
-          </p>
-          <div class="ui-category-footer">
-            <span>{{ 'exploreIn3D' | translate }}</span>
-            <span class="material-icons ui-category-arrow">arrow_forward</span>
-          </div>
-        </a>
-
-        <a 
-          routerLink="/atlas/dental-implant"
-          class="ui-category-card">
-          <div class="ui-category-icon">
-            <span class="material-icons">medical_services</span>
-          </div>
-          <h3 class="ui-category-title">
-            {{ 'treatments' | translate }}
-          </h3>
-          <p class="ui-category-description">
-            {{ 'cardDescImplant' | translate }}
-          </p>
-          <div class="ui-category-footer">
-            <span>{{ 'exploreIn3D' | translate }}</span>
-            <span class="material-icons ui-category-arrow">arrow_forward</span>
-          </div>
-        </a>
-
-        <a 
-          routerLink="/atlas/inside-a-tooth"
-          class="ui-category-card">
-          <div class="ui-category-icon">
-            <span class="material-icons">layers</span>
-          </div>
-          <h3 class="ui-category-title">
-            {{ 'anatomy' | translate }}
-          </h3>
-          <p class="ui-category-description">
-            {{ 'interactive3DSubtitle' | translate }}
-          </p>
-          <div class="ui-category-footer">
-            <span>{{ 'exploreIn3D' | translate }}</span>
-            <span class="material-icons ui-category-arrow">arrow_forward</span>
-          </div>
-        </a>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- SECTION 5.5: Frequently Asked Questions (FAQ) -->
-  <app-faq-accordion (openWhatsApp)="openWhatsAppGeneral()"></app-faq-accordion>
-
-  <!-- SECTION 6: Priority Emergency & Direct Contact Banner -->
-  <section class="ui-section ui-emergency-section">
-    <div class="ui-container">
-      <div class="ui-emergency-card">
-        
-        <div class="ui-emergency-copy">
-          <div class="ui-emergency-badge">
-            <span class="material-icons ui-emergency-badge-icon" aria-hidden="true">emergency</span>
-            <span>{{ 'emergencyBannerBadge' | translate }}</span>
-          </div>
-          <h3 class="ui-emergency-title">
-            {{ 'emergencyTitle' | translate }}
-          </h3>
-          <p class="ui-emergency-description">
-            {{ 'emergencyDesc' | translate }}
-          </p>
-        </div>
-
-        <div class="ui-emergency-actions">
-          <button 
-            type="button" 
-            (click)="openWhatsAppEmergency()"
-            class="btn-primary ui-emergency-whatsapp">
-            <app-whatsapp-icon [size]="18" />
-            <span>{{ 'directWhatsApp' | translate }}</span>
-          </button>
-          
-          <a 
-            routerLink="/contact"
-            class="btn-secondary ui-emergency-contact">
-            <span>{{ 'btnDirections' | translate }}</span>
-          </a>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-</main>
+<!-- Emergency -->
+<section class="urgent ds-dark ds-font" aria-labelledby="urgent-title">
+  <div class="wrap">
+    <h2 id="urgent-title">{{ 'emergencyTitle' | translate }}</h2>
+    <p>{{ 'emergencyDesc' | translate }}</p>
+    <button type="button" class="ds-btn ds-btn--solid" (click)="openWhatsAppEmergency()">
+      <app-whatsapp-icon [size]="18" />
+      <span>{{ 'btnWhatsApp' | translate }}</span>
+    </button>
+  </div>
+</section>

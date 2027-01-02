@@ -1,0 +1,25 @@
+:host { display: block; --rule: var(--border-subtle); --gutter: clamp(24px, 4.5vw, 72px); color: var(--text-primary); background: var(--app-bg); }
+.wrap { width: 100%; max-width: calc(1280px + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+.stage { height: calc(100svh - 82px); min-height: 620px; border-bottom: 1px solid var(--ds-rule); }
+.head { position: absolute; z-index: 2; inset-inline-start: var(--gutter); top: 40px; width: min(430px, 31vw); pointer-events: none; }
+.head a { pointer-events: auto; font-size: 14px; color: var(--ds-mute); text-decoration: none; }
+.head a:hover { color: var(--ds-ink); }
+.head h1 { margin-top: 20px; font-size: clamp(1.9rem, 3.2vw, 3rem); }
+.head p { margin-top: 16px; color: var(--ds-mute); font-size: 15px; }
+.ctl { position: absolute; z-index: 3; inset-inline-end: var(--gutter); top: 36px; display: flex; align-items: center; gap: 8px; }
+.count { margin-inline-start: 6px; font: 400 13px/1 'Geist Mono Variable', ui-monospace, monospace; color: var(--ds-mute); }
+.copy { position: absolute; z-index: 2; inset-inline-start: var(--gutter); bottom: clamp(48px, 9vh, 96px); width: min(460px, 38vw); touch-action: pan-y; }
+.copy h2 { font-size: clamp(1.6rem, 2.6vw, 2.4rem); }
+.copy p { margin: 16px 0 28px; color: var(--ds-mute); }
+.others ul { list-style: none; margin: 0; padding-block: clamp(48px, 8vh, 96px); display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(32px, 6vw, 96px); }
+.others li { border-top: 1px solid var(--rule); }
+.others a { display: flex; justify-content: space-between; padding-block: 20px; font-size: 1.15rem; letter-spacing: -.02em; text-decoration: none; }
+.others a:hover { background: var(--surface-raised); }
+@media (max-width: 1100px) {
+  .stage { height: auto; min-height: 0; display: flex; flex-direction: column; padding-top: 32px; }
+  .stage app-jaw, .stage app-implant { position: relative; inset: auto; order: 2; height: min(50svh, 520px); }
+  .head { position: static; order: 1; width: auto; padding: 0 var(--gutter); }
+  .ctl { position: static; order: 3; padding: 14px var(--gutter) 0; }
+  .copy { position: static; order: 4; width: auto; max-width: 62ch; padding: 24px var(--gutter) 40px; min-height: 200px; }
+  .others ul { grid-template-columns: 1fr; }
+}

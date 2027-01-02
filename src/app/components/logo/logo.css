@@ -42,14 +42,14 @@
 }
 
 .logo-fallback-brand {
-  color: #059669;
+  color: #737373;
   font-size: .75rem;
   font-weight: 900;
   letter-spacing: .16em;
   text-transform: uppercase;
 }
 
-.dark .logo-fallback-brand { color: #34d399; }
+.dark .logo-fallback-brand { color: #737373; }
 
 .logo-fallback-subtitle {
   margin-top: .125rem;
@@ -75,6 +75,6 @@
 }
 
 .logo-brand-name { display: inline-flex; align-items: baseline; gap: 0; }
-.logo-brand-prefix { color: #059669; }
+.logo-brand-prefix { color: #737373; }
 .logo-brand-surname { color: var(--text-primary); }
-.dark .logo-brand-prefix { color: #34d399; }
+.dark .logo-brand-prefix { color: #737373; }

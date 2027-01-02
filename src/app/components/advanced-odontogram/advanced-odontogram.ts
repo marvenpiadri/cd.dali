@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  afterNextRender,
   computed,
   input,
   output,
@@ -8,6 +9,7 @@ import {
 } from '@angular/core';
 import {UpperCasePipe} from '@angular/common';
 import {TranslatePipe} from '../../pipes/translate.pipe';
+import {toothThumbs} from '../../three/tooth-thumbs';
 
 export type ToothSurface = 'occlusal' | 'mesial' | 'distal' | 'vestibular' | 'lingual' | 'root' | 'crown';
 export type ToothCondition = 'healthy' | 'caries' | 'composite' | 'crown' | 'implant' | 'endo' | 'missing' | 'veneer';
@@ -38,6 +40,14 @@ export interface OdontogramToothState {
   templateUrl: './advanced-odontogram.html',
 })
 export class AdvancedOdontogramComponent {
+  private readonly thumbs = signal<((fdi: number, condition: string) => string) | null>(null);
+  constructor() {
+    afterNextRender(() => { toothThumbs().then((t) => this.thumbs.set(t)).catch(() => this.thumbs.set(null)); });
+  }
+  thumb(tooth: OdontogramToothState): string | null {
+    return this.thumbs()?.(tooth.fdi, tooth.overallCondition) || null;
+  }
+
   // Inputs
   readonly selectedFdi = input<number | null>(46);
   readonly readOnly = input<boolean>(false);
@@ -57,11 +67,11 @@ export class AdvancedOdontogramComponent {
 
   // Available condition tools for clinical marking
   readonly conditionTools: {id: ToothCondition; label: string; color: string; bgClass: string; icon: string}[] = [
-    { id: 'healthy', label: 'Sain (Intact)', color: '#10b981', bgClass: 'bg-emerald-500', icon: 'check_circle' },
+    { id: 'healthy', label: 'Sain (Intact)', color: '#737373', bgClass: 'bg-neutral-500', icon: 'check_circle' },
     { id: 'caries', label: 'Carie / Lésion', color: '#ef4444', bgClass: 'bg-red-500', icon: 'coronavirus' },
     { id: 'composite', label: 'Obturation Composite', color: '#3b82f6', bgClass: 'bg-blue-500', icon: 'format_paint' },
     { id: 'crown', label: 'Couronne Céramique', color: '#f59e0b', bgClass: 'bg-amber-500', icon: 'stars' },
-    { id: 'implant', label: 'Implant Titane', color: '#14b8a6', bgClass: 'bg-teal-500', icon: 'hardware' },
+    { id: 'implant', label: 'Implant Titane', color: '#737373', bgClass: 'bg-neutral-500', icon: 'hardware' },
     { id: 'endo', label: 'Traitement Endodontique', color: '#8b5cf6', bgClass: 'bg-purple-500', icon: 'colorize' },
     { id: 'veneer', label: 'Facette Esthétique', color: '#ec4899', bgClass: 'bg-pink-500', icon: 'auto_awesome' },
     { id: 'missing', label: 'Dent Absente / Extraite', color: '#6b7280', bgClass: 'bg-neutral-500', icon: 'cancel' },
@@ -341,7 +351,7 @@ export class AdvancedOdontogramComponent {
       case 'caries': return '#ef4444'; // Red
       case 'composite': return '#3b82f6'; // Blue
       case 'crown': return '#f59e0b'; // Amber/Gold
-      case 'implant': return '#14b8a6'; // Teal
+      case 'implant': return '#737373'; // Teal
       case 'endo': return '#8b5cf6'; // Purple
       case 'veneer': return '#ec4899'; // Pink
       case 'missing': return '#6b7280'; // Gray

@@ -6,7 +6,6 @@ import {DisclaimerComponent} from '../../components/disclaimer/disclaimer';
 import {ClinicService} from '../../services/clinic.service';
 import {TranslationService} from '../../services/translation.service';
 import {AdvancedOdontogramComponent, ToothSurface, ToothCondition} from '../../components/advanced-odontogram/advanced-odontogram';
-import {CompactToothPreviewComponent} from '../../components/compact-tooth-preview/compact-tooth-preview';
 import {WhatsAppIconComponent} from '../../components/whatsapp-icon/whatsapp-icon';
 import {TranslatePipe} from '../../pipes/translate.pipe';
 
@@ -17,7 +16,6 @@ import {TranslatePipe} from '../../pipes/translate.pipe';
     RouterLink,
     DisclaimerComponent,
     AdvancedOdontogramComponent,
-    CompactToothPreviewComponent,
     WhatsAppIconComponent,
     TranslatePipe,
   ],

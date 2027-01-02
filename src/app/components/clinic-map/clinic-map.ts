@@ -5,11 +5,13 @@ import {
   OnDestroy,
   ViewChild,
   afterNextRender,
+  effect,
   inject,
 } from '@angular/core';
 import { PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { ClinicService } from '../../services/clinic.service';
+import { ThemeService } from '../../services/theme.service';
 import { TranslationService } from '../../services/translation.service';
 import { TranslatePipe } from '../../pipes/translate.pipe';
 
@@ -34,11 +36,29 @@ export class ClinicMapComponent implements OnDestroy {
   readonly wazeDirectionsUrl = 'https://waze.com/ul?ll=33.9265,-6.9125&navigate=yes';
 
   private map: unknown = null;
+  private L: typeof import('leaflet') | null = null;
+  private tiles: import('leaflet').TileLayer | null = null;
+  private theme = inject(ThemeService);
 
 
   constructor() {
     afterNextRender(() => {
       this.initLeafletMap();
+    });
+    // Light and dark map styles (CARTO basemaps, free without a key); read the signal first so the effect tracks it.
+    effect(() => {
+      const dark = this.theme.isDark();
+      if (!this.L || !this.tiles || !this.map) return;
+      this.tiles.remove();
+      this.tiles = this.tileLayer(this.L, dark).addTo(this.map as import('leaflet').Map);
+    });
+  }
+
+  private tileLayer(L: typeof import('leaflet'), dark: boolean) {
+    return L.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark ? 'dark_all' : 'rastertiles/voyager'}/{z}/{x}/{y}{r}.png`, {
+      maxZoom: 19,
+      subdomains: 'abcd',
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
     });
   }
 
@@ -71,42 +91,16 @@ export class ClinicMapComponent implements OnDestroy {
 
       this.map = mapInstance;
 
-      // Use standard OpenStreetMap tiles, then apply the dark monochrome treatment in CSS.
-      // This avoids third-party API keys and keeps the map provider easy to replace.
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-      }).addTo(mapInstance);
-
-      // Create a custom SVG pin marker for Centre Dentaire Dali
-      const customIcon = L.divIcon({
-        className: 'custom-clinical-marker',
-        html: `
-          <div class="relative flex items-center justify-center w-10 h-10">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
-            <div class="relative inline-flex rounded-full h-10 w-10 bg-neutral-950 border-2 border-white text-white shadow-2xl items-center justify-center font-bold text-xs">
-              <span class="material-icons text-white text-lg">local_hospital</span>
-            </div>
-          </div>
-        `,
-        iconSize: [40, 40],
-        iconAnchor: [20, 20],
-        popupAnchor: [0, -20],
-      });
-
-      const marker = L.marker([this.latitude, this.longitude], { icon: customIcon }).addTo(mapInstance);
-
-      const popupContent = `
-        <div style="font-family: sans-serif; padding: 4px; color: #fafafa;">
-          <h4 style="font-weight: 700; font-size: 14px; margin: 0 0 4px 0;">Centre Dentaire Dali</h4>
-          <p style="font-size: 12px; margin: 0 0 6px 0; color: #d4d4d4;">Avenue Hassan II, Témara</p>
-          <span style="display: inline-block; font-size: 11px; font-weight: 600; color: #e5e5e5; background: #262626; padding: 2px 8px; border-radius: 9999px;">
-            Soins & Implantologie
-          </span>
-        </div>
-      `;
-
-      marker.bindPopup(popupContent).openPopup();
+      mapInstance.attributionControl.setPrefix(false);
+      this.L = L;
+      this.tiles = this.tileLayer(L, this.theme.isDark()).addTo(mapInstance);
+      L.marker([this.latitude, this.longitude], {icon: L.divIcon({className: 'clinic-pin', html: '<span></span>', iconSize: [18, 18], iconAnchor: [9, 9], popupAnchor: [0, -12]}), title: 'Centre Dentaire Dali'})
+        .addTo(mapInstance)
+        .bindPopup('<strong>Centre Dentaire Dali</strong>Avenue Hassan II, Témara');
+      // The wheel scrolls the page until the map is clicked, so it does not trap the scroll.
+      mapInstance.scrollWheelZoom.disable();
+      mapInstance.on('focus', () => mapInstance.scrollWheelZoom.enable());
+      mapInstance.on('blur', () => mapInstance.scrollWheelZoom.disable());
 
       setTimeout(() => {
         mapInstance.invalidateSize();

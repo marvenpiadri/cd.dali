@@ -35,6 +35,561 @@ export class TranslationService {
   readonly effectiveDir = computed<'rtl' | 'ltr'>(() => (this.isRtl() ? 'rtl' : 'ltr'));
 
   private readonly dictionary: Translations = {
+    h2Title: {
+      fr: 'Votre sourire, entre de bonnes mains.',
+      ar: 'ابتسامتك في أيدٍ أمينة.',
+      en: 'Your smile, in good hands.',
+    },
+    h2Lead: {
+      fr: 'Soins dentaires à Témara. Tournez la mâchoire pour voir ce que nous soignons et comment protéger vos dents au quotidien.',
+      ar: 'رعاية الأسنان في تمارة. أدر الفك لترى ما نعالجه وكيف تحمي أسنانك يوميًا.',
+      en: 'Dental care in Témara. Turn the jaw to see what we treat and how to protect your teeth every day.',
+    },
+    h2Drag: {
+      fr: 'Faites glisser pour tourner',
+      ar: 'اسحب للتدوير',
+      en: 'Drag to rotate',
+    },
+    h2S0T: {
+      fr: 'Un examen voit ce que l’œil ne voit pas',
+      ar: 'الفحص يكشف ما لا تراه العين',
+      en: 'An examination sees what the eye cannot',
+    },
+    h2S0D: {
+      fr: 'Les dents, les racines et l’os qui les soutient se regardent ensemble. Beaucoup de problèmes ne font pas mal au début.',
+      ar: 'تُفحص الأسنان والجذور والعظم الحامل لها معًا. كثير من المشاكل لا تسبب ألمًا في البداية.',
+      en: 'Teeth, roots and the bone that holds them are looked at together. Many problems do not hurt at first.',
+    },
+    h2S1T: {
+      fr: 'Chaque dent a son numéro',
+      ar: 'لكل سن رقمها',
+      en: 'Every tooth has a number',
+    },
+    h2S1D: {
+      fr: 'Les dentistes désignent chaque dent par un numéro (système FDI). Cela permet de noter sans ambiguïté ce qui est observé sur chacune.',
+      ar: 'يسمّي أطباء الأسنان كل سن برقم (نظام FDI). هكذا يُسجَّل بدقة ما يُلاحظ على كل سن.',
+      en: 'Dentists name each tooth with a number (the FDI system), so what is seen on each one is written down without ambiguity.',
+    },
+    h2S2T: {
+      fr: 'Ce qui est trouvé est consigné',
+      ar: 'ما يُكتشف يُسجَّل',
+      en: 'What is found is charted',
+    },
+    h2S2D: {
+      fr: 'Carie, plombage, couronne, implant, dent dévitalisée, dent absente : chaque état a sa couleur sur le schéma. Passez la souris sur une dent pour le lire.',
+      ar: 'تسوس أو حشوة أو تاج أو زرعة أو سن معالج العصب أو سن مفقود: لكل حالة لون على المخطط. مرّر المؤشر على سن لقراءتها.',
+      en: 'Decay, filling, crown, implant, root canal, missing tooth: each state has its own colour on the chart. Hover a tooth to read it.',
+    },
+    h2S3T: {
+      fr: 'Un plan, dans l’ordre',
+      ar: 'خطة مرتبة',
+      en: 'A plan, in order',
+    },
+    h2S3D: {
+      fr: 'Le dentiste explique ce qu’il faut soigner en premier, ce qui peut attendre, et vous dit à quel rythme revenir. La bouche montrée ici est un exemple, pas un patient.',
+      ar: 'يشرح الطبيب ما يجب علاجه أولًا وما يمكن تأجيله ويحدد وتيرة العودة. الفم المعروض هنا مثال وليس مريضًا.',
+      en: 'The dentist explains what to treat first, what can wait, and how often to come back. The mouth shown here is an example, not a patient.',
+    },
+    h2Tooth: {
+      fr: 'Dent',
+      ar: 'سن',
+      en: 'Tooth',
+    },
+    h2St_caries: {
+      fr: 'Carie',
+      ar: 'تسوس',
+      en: 'Decay',
+    },
+    h2St_filling: {
+      fr: 'Plombage',
+      ar: 'حشوة',
+      en: 'Filling',
+    },
+    h2St_crown: {
+      fr: 'Couronne',
+      ar: 'تاج',
+      en: 'Crown',
+    },
+    h2St_implant: {
+      fr: 'Implant',
+      ar: 'زرعة',
+      en: 'Implant',
+    },
+    h2St_rootcanal: {
+      fr: 'Dévitalisation',
+      ar: 'علاج العصب',
+      en: 'Root canal',
+    },
+    h2St_missing: {
+      fr: 'Dent absente',
+      ar: 'سن مفقود',
+      en: 'Missing tooth',
+    },
+    h2Credit: {
+      fr: 'Modèles 3D dérivés d’un scanner de l’ensemble de données',
+      ar: 'نماذج ثلاثية الأبعاد مشتقة من فحص ضمن مجموعة بيانات',
+      en: '3D models derived from a scan in the dataset',
+    },
+    h2Example: {
+      fr: 'Exemple de bouche : ce n’est pas un patient',
+      ar: 'مثال لفم: ليس مريضًا',
+      en: 'Example mouth: not a patient',
+    },
+    h2Stop: {
+      fr: 'Pause',
+      ar: 'إيقاف',
+      en: 'Pause',
+    },
+    h2Start: {
+      fr: 'Tourner',
+      ar: 'تدوير',
+      en: 'Rotate',
+    },
+    h2Prev: {
+      fr: 'Précédent',
+      ar: 'السابق',
+      en: 'Previous',
+    },
+    h2Next: {
+      fr: 'Suivant',
+      ar: 'التالي',
+      en: 'Next',
+    },
+    h2PresKicker: {
+      fr: 'Santé de la bouche',
+      ar: 'صحة الفم',
+      en: 'Mouth health',
+    },
+    h2PresTitle: {
+      fr: 'Comment une bouche s’abîme, et comment l’éviter',
+      ar: 'كيف يتضرر الفم وكيف نتجنب ذلك',
+      en: 'How a mouth gets damaged, and how to prevent it',
+    },
+    h2CareTitle: {
+      fr: 'Comprendre un soin avant de le recevoir',
+      ar: 'افهم العلاج قبل أن تخضع له',
+      en: 'Understand a treatment before you have it',
+    },
+    h2CareLead: {
+      fr: 'Chaque fiche explique le soin en images 3D, étape par étape.',
+      ar: 'كل صفحة تشرح العلاج خطوة بخطوة بالتجسيم ثلاثي الأبعاد.',
+      en: 'Each page explains the treatment step by step in 3D.',
+    },
+    h2CareDecay: {
+      fr: 'Carie',
+      ar: 'التسوس',
+      en: 'Cavities',
+    },
+    h2CareGum: {
+      fr: 'Gencives',
+      ar: 'اللثة',
+      en: 'Gums',
+    },
+    h2CareRoot: {
+      fr: 'Dévitalisation',
+      ar: 'علاج العصب',
+      en: 'Root canal',
+    },
+    h2CareImplant: {
+      fr: 'Implant',
+      ar: 'الزرع',
+      en: 'Implant',
+    },
+    h2CareCrown: {
+      fr: 'Couronne',
+      ar: 'التاج',
+      en: 'Crown',
+    },
+    h2CareVeneer: {
+      fr: 'Facette',
+      ar: 'القشرة',
+      en: 'Veneer',
+    },
+    h2CareWisdom: {
+      fr: 'Dent de sagesse',
+      ar: 'ضرس العقل',
+      en: 'Wisdom tooth',
+    },
+    h2VisitTitle: {
+      fr: 'Venir au cabinet',
+      ar: 'زيارة العيادة',
+      en: 'Visit the clinic',
+    },
+    h2VisitCall: {
+      fr: 'Appeler',
+      ar: 'اتصل',
+      en: 'Call',
+    },
+    h2Doctors: {
+      fr: 'Praticiens',
+      ar: 'الأطباء',
+      en: 'Dentists',
+    },
+    h2Hours: {
+      fr: 'Horaires',
+      ar: 'ساعات العمل',
+      en: 'Hours',
+    },
+    c_inside_a_tooth_title: {
+      fr: 'L’intérieur d’une dent',
+      ar: 'داخل السن',
+      en: 'Inside a tooth',
+    },
+    c_inside_a_tooth_lead: {
+      fr: 'Une dent est faite de couches. Voici à quoi sert chacune.',
+      ar: 'السن مكوّن من طبقات. هذا دور كل طبقة.',
+      en: 'A tooth is made of layers. Here is what each one does.',
+    },
+    c_inside_a_tooth_0t: {
+      fr: 'La dent vue de l’extérieur',
+      ar: 'السن من الخارج',
+      en: 'The tooth from outside',
+    },
+    c_inside_a_tooth_0d: {
+      fr: 'La couronne dépasse de la gencive. Elle est recouverte d’émail, le tissu le plus dur du corps. Sous la gencive, les racines ancrent la dent dans l’os.',
+      ar: 'التاج ظاهر فوق اللثة ويغطيه المينا، أصلب نسيج في الجسم. تحت اللثة تثبّت الجذور السن في العظم.',
+      en: 'The crown sits above the gum. It is covered with enamel, the hardest tissue in the body. Below the gum, the roots anchor the tooth in the bone.',
+    },
+    c_inside_a_tooth_1t: {
+      fr: 'Les couches à l’intérieur',
+      ar: 'الطبقات الداخلية',
+      en: 'The layers inside',
+    },
+    c_inside_a_tooth_1d: {
+      fr: 'L’émail protège. Dessous, la dentine, plus tendre, transmet les sensations. Au centre, la pulpe contient les nerfs et les vaisseaux qui nourrissent la dent.',
+      ar: 'المينا تحمي. تحتها العاج الألين ينقل الإحساس. وفي الوسط اللب الذي يحوي الأعصاب والأوعية التي تغذي السن.',
+      en: 'Enamel protects. Under it, softer dentin carries sensations. At the centre, the pulp holds the nerves and vessels that feed the tooth.',
+    },
+    c_inside_a_tooth_2t: {
+      fr: 'Gencive et os',
+      ar: 'اللثة والعظم',
+      en: 'Gum and bone',
+    },
+    c_inside_a_tooth_2d: {
+      fr: 'La gencive scelle le collet de la dent. L’os autour des racines la maintient en place. Quand la gencive ou l’os s’abîment, la dent devient mobile.',
+      ar: 'اللثة تحيط بعنق السن والعظم حول الجذور يثبّته. عندما تتضرر اللثة أو العظم يصبح السن متحركًا.',
+      en: 'The gum seals the neck of the tooth. The bone around the roots holds it in place. When gum or bone is damaged, the tooth becomes loose.',
+    },
+    c_tooth_decay_title: {
+      fr: 'La carie, étape par étape',
+      ar: 'التسوس خطوة بخطوة',
+      en: 'Tooth decay, step by step',
+    },
+    c_tooth_decay_lead: {
+      fr: 'Comment une petite tache devient une infection, et pourquoi soigner tôt change tout.',
+      ar: 'كيف تتحول بقعة صغيرة إلى التهاب ولماذا تغيّر المعالجة المبكرة كل شيء.',
+      en: 'How a small spot becomes an infection, and why early treatment matters.',
+    },
+    c_tooth_decay_0t: {
+      fr: 'Une dent saine',
+      ar: 'سن سليم',
+      en: 'A healthy tooth',
+    },
+    c_tooth_decay_0d: {
+      fr: 'L’émail est intact. Un bon brossage et peu de sucres la gardent ainsi.',
+      ar: 'المينا سليمة. التفريش الجيد وقلة السكريات تحافظ عليها.',
+      en: 'The enamel is intact. Good brushing and limited sugar keep it that way.',
+    },
+    c_tooth_decay_1t: {
+      fr: 'L’émail est attaqué',
+      ar: 'المينا تتعرض للهجوم',
+      en: 'Enamel is attacked',
+    },
+    c_tooth_decay_1d: {
+      fr: 'Les acides dissolvent les minéraux de l’émail. Une petite tache apparaît, souvent sans douleur. À ce stade, le fluor et une meilleure hygiène peuvent parfois l’arrêter.',
+      ar: 'تُذيب الأحماض معادن المينا فتظهر بقعة صغيرة غالبًا دون ألم. في هذه المرحلة قد يوقفها الفلورايد وتحسين النظافة.',
+      en: 'Acids dissolve minerals in the enamel. A small spot appears, often painless. At this stage fluoride and better hygiene can sometimes stop it.',
+    },
+    c_tooth_decay_2t: {
+      fr: 'La carie atteint la dentine',
+      ar: 'التسوس يصل إلى العاج',
+      en: 'Decay reaches the dentin',
+    },
+    c_tooth_decay_2d: {
+      fr: 'Elle progresse plus vite dans la dentine, plus tendre. La dent devient sensible au froid, au chaud, au sucré. Un soin est nécessaire : le dentiste retire la partie abîmée.',
+      ar: 'ينتشر أسرع في العاج الألين. يصبح السن حساسًا للبارد والساخن والحلو. تلزم معالجة: يزيل الطبيب الجزء المتضرر.',
+      en: 'It spreads faster in softer dentin. The tooth turns sensitive to cold, heat and sweets. Treatment is needed: the dentist removes the damaged part.',
+    },
+    c_tooth_decay_3t: {
+      fr: 'La pulpe est touchée',
+      ar: 'اللب يتأثر',
+      en: 'The pulp is affected',
+    },
+    c_tooth_decay_3d: {
+      fr: 'L’infection atteint le nerf. La douleur devient forte ou spontanée et un abcès peut se former. Un traitement de racine est alors souvent nécessaire.',
+      ar: 'يصل الالتهاب إلى العصب. يشتد الألم أو يأتي من تلقاء نفسه وقد يتكوّن خُراج. عندها غالبًا يلزم علاج العصب.',
+      en: 'The infection reaches the nerve. Pain becomes strong or spontaneous and an abscess may form. A root canal treatment is then often needed.',
+    },
+    c_tooth_decay_4t: {
+      fr: 'La dent est reconstruite',
+      ar: 'إعادة بناء السن',
+      en: 'The tooth is rebuilt',
+    },
+    c_tooth_decay_4d: {
+      fr: 'Le dentiste nettoie la cavité et la comble. Plus la carie est soignée tôt, plus le soin est simple.',
+      ar: 'ينظف الطبيب التجويف ويحشوه. كلما عولج التسوس مبكرًا كانت المعالجة أبسط.',
+      en: 'The dentist cleans the cavity and fills it. The earlier decay is treated, the simpler the treatment.',
+    },
+    c_gum_disease_title: {
+      fr: 'Les maladies des gencives',
+      ar: 'أمراض اللثة',
+      en: 'Gum disease',
+    },
+    c_gum_disease_lead: {
+      fr: 'De la plaque à l’inflammation : ce qui se passe au bord de la gencive.',
+      ar: 'من اللويحة إلى الالتهاب: ما يحدث عند حافة اللثة.',
+      en: 'From plaque to inflammation: what happens at the gum line.',
+    },
+    c_gum_disease_0t: {
+      fr: 'Des gencives saines',
+      ar: 'لثة سليمة',
+      en: 'Healthy gums',
+    },
+    c_gum_disease_0d: {
+      fr: 'Roses et fermes, elles ne saignent pas au brossage.',
+      ar: 'وردية ومتماسكة ولا تنزف عند التفريش.',
+      en: 'Pink and firm, they do not bleed when you brush.',
+    },
+    c_gum_disease_1t: {
+      fr: 'La plaque s’accumule',
+      ar: 'تتراكم اللويحة',
+      en: 'Plaque builds up',
+    },
+    c_gum_disease_1d: {
+      fr: 'Sans brossage suffisant, la plaque s’installe à la limite de la gencive et durcit en tartre.',
+      ar: 'بدون تفريش كافٍ تستقر اللويحة عند حافة اللثة وتتصلب إلى جير.',
+      en: 'Without enough brushing, plaque settles at the gum line and hardens into tartar.',
+    },
+    c_gum_disease_2t: {
+      fr: 'La gencive s’enflamme',
+      ar: 'تلتهب اللثة',
+      en: 'The gum becomes inflamed',
+    },
+    c_gum_disease_2d: {
+      fr: 'Rouge et gonflée, elle saigne : c’est la gingivite. Non soignée, elle peut évoluer en parodontite et atteindre l’os.',
+      ar: 'حمراء ومتورمة وتنزف: هذا التهاب اللثة. إن أُهمل قد يتطور إلى التهاب دواعم السن ويصل إلى العظم.',
+      en: 'Red and swollen, it bleeds: this is gingivitis. Untreated, it can progress to periodontitis and reach the bone.',
+    },
+    c_root_canal_title: {
+      fr: 'Le traitement de racine',
+      ar: 'علاج العصب',
+      en: 'Root canal treatment',
+    },
+    c_root_canal_lead: {
+      fr: 'Sauver une dent dont le nerf est infecté.',
+      ar: 'إنقاذ سن أُصيب عصبه بالالتهاب.',
+      en: 'Saving a tooth whose nerve is infected.',
+    },
+    c_root_canal_0t: {
+      fr: 'Le nerf est infecté',
+      ar: 'العصب ملتهب',
+      en: 'The nerve is infected',
+    },
+    c_root_canal_0d: {
+      fr: 'Une carie profonde ou un choc peut infecter la pulpe. Signes : douleur pulsatile, sensibilité prolongée, gonflement de la gencive.',
+      ar: 'قد يصيب تسوس عميق أو ضربة اللب بالالتهاب. العلامات: ألم نابض وحساسية مستمرة وتورم في اللثة.',
+      en: 'A deep cavity or a blow can infect the pulp. Signs: throbbing pain, lingering sensitivity, a swollen gum.',
+    },
+    c_root_canal_1t: {
+      fr: 'Le canal est nettoyé',
+      ar: 'تنظيف القناة',
+      en: 'The canal is cleaned',
+    },
+    c_root_canal_1d: {
+      fr: 'Sous anesthésie, le dentiste retire la pulpe infectée puis nettoie et désinfecte les canaux des racines.',
+      ar: 'تحت التخدير يزيل الطبيب اللب الملتهب ثم ينظف قنوات الجذور ويعقمها.',
+      en: 'Under anaesthesia, the dentist removes the infected pulp, then cleans and disinfects the root canals.',
+    },
+    c_root_canal_2t: {
+      fr: 'Le canal est obturé',
+      ar: 'حشو القناة',
+      en: 'The canal is filled',
+    },
+    c_root_canal_2d: {
+      fr: 'Les canaux sont remplis d’un matériau biocompatible pour empêcher les bactéries de revenir.',
+      ar: 'تُحشى القنوات بمادة متوافقة حيويًا لمنع عودة البكتيريا.',
+      en: 'The canals are filled with a biocompatible material to keep bacteria from returning.',
+    },
+    c_root_canal_3t: {
+      fr: 'La dent est protégée',
+      ar: 'حماية السن',
+      en: 'The tooth is protected',
+    },
+    c_root_canal_3d: {
+      fr: 'Une dent dévitalisée est plus fragile. On la restaure souvent avec une couronne pour qu’elle dure.',
+      ar: 'السن المعالج أكثر هشاشة. يُرمَّم غالبًا بتاج ليدوم.',
+      en: 'A treated tooth is more fragile. It is often restored with a crown so that it lasts.',
+    },
+    c_implant_explorer_title: {
+      fr: 'L’implant dentaire',
+      ar: 'زرع الأسنان',
+      en: 'The dental implant',
+    },
+    c_implant_explorer_lead: {
+      fr: 'Remplacer la racine d’une dent perdue, puis la dent.',
+      ar: 'تعويض جذر سن مفقود ثم السن نفسه.',
+      en: 'Replacing the root of a lost tooth, then the tooth.',
+    },
+    c_implant_explorer_0t: {
+      fr: 'Une dent manque',
+      ar: 'سن مفقود',
+      en: 'A tooth is missing',
+    },
+    c_implant_explorer_0d: {
+      fr: 'Quand une dent est perdue, l’os à cet endroit peut diminuer avec le temps. Un implant remplace la racine.',
+      ar: 'عند فقدان سن قد يتراجع العظم في مكانه مع الوقت. يعوّض الزرع الجذر.',
+      en: 'When a tooth is lost, the bone there can shrink over time. An implant replaces the root.',
+    },
+    c_implant_explorer_1t: {
+      fr: 'La vis est posée',
+      ar: 'وضع الدعامة',
+      en: 'The screw is placed',
+    },
+    c_implant_explorer_1d: {
+      fr: 'Une vis en titane est placée dans l’os, où elle s’intègre en quelques mois.',
+      ar: 'تُوضع دعامة من التيتانيوم في العظم وتلتحم به خلال بضعة أشهر.',
+      en: 'A titanium screw is placed in the bone, where it integrates over a few months.',
+    },
+    c_implant_explorer_2t: {
+      fr: 'Le pilier se fixe',
+      ar: 'تثبيت الوصلة',
+      en: 'The abutment is attached',
+    },
+    c_implant_explorer_2d: {
+      fr: 'Quand l’os tient bien la vis, un pilier est fixé dessus. Il porte la future dent.',
+      ar: 'عندما يثبّت العظم الدعامة جيدًا تُركَّب عليها وصلة تحمل السن الجديد.',
+      en: 'Once the bone holds the screw well, an abutment is attached. It carries the future tooth.',
+    },
+    c_implant_explorer_3t: {
+      fr: 'La couronne est posée',
+      ar: 'تركيب التاج',
+      en: 'The crown is fitted',
+    },
+    c_implant_explorer_3d: {
+      fr: 'La couronne, faite sur mesure, est fixée sur le pilier. Un implant se brosse comme une dent et demande des contrôles réguliers.',
+      ar: 'يُثبَّت التاج المصنوع حسب القياس على الوصلة. يُفرَّش الزرع كالسن ويحتاج فحوصًا منتظمة.',
+      en: 'The custom-made crown is fixed to the abutment. An implant is brushed like a tooth and needs regular check-ups.',
+    },
+    c_crown_explorer_title: {
+      fr: 'La couronne dentaire',
+      ar: 'تاج الأسنان',
+      en: 'The dental crown',
+    },
+    c_crown_explorer_lead: {
+      fr: 'Protéger une dent trop abîmée pour une simple reconstitution.',
+      ar: 'حماية سن متضرر أكثر من أن يكفيه حشو بسيط.',
+      en: 'Protecting a tooth too damaged for a simple filling.',
+    },
+    c_crown_explorer_0t: {
+      fr: 'Une dent trop abîmée',
+      ar: 'سن متضرر جدًا',
+      en: 'A badly damaged tooth',
+    },
+    c_crown_explorer_0d: {
+      fr: 'Quand une dent est fracturée ou très cariée, une simple reconstitution ne suffit plus.',
+      ar: 'عندما ينكسر السن أو يتسوس كثيرًا لا يكفي الحشو البسيط.',
+      en: 'When a tooth is cracked or badly decayed, a simple filling is no longer enough.',
+    },
+    c_crown_explorer_1t: {
+      fr: 'La dent est préparée',
+      ar: 'تحضير السن',
+      en: 'The tooth is prepared',
+    },
+    c_crown_explorer_1d: {
+      fr: 'Le dentiste retire les parties abîmées et taille la dent pour y loger la couronne.',
+      ar: 'يزيل الطبيب الأجزاء المتضررة ويشكّل السن ليستقبل التاج.',
+      en: 'The dentist removes the damaged parts and shapes the tooth to hold the crown.',
+    },
+    c_crown_explorer_2t: {
+      fr: 'La couronne est scellée',
+      ar: 'تثبيت التاج',
+      en: 'The crown is cemented',
+    },
+    c_crown_explorer_2d: {
+      fr: 'La couronne reproduit la forme et la teinte d’une dent naturelle et protège ce qui reste de la dent.',
+      ar: 'يحاكي التاج شكل السن الطبيعي ولونه ويحمي ما تبقى منه.',
+      en: 'The crown copies the shape and shade of a natural tooth and protects what is left of the tooth.',
+    },
+    c_veneer_explorer_title: {
+      fr: 'La facette dentaire',
+      ar: 'القشرة السنية',
+      en: 'The dental veneer',
+    },
+    c_veneer_explorer_lead: {
+      fr: 'Modifier l’aspect de l’avant d’une dent.',
+      ar: 'تغيير مظهر الوجه الأمامي للسن.',
+      en: 'Changing how the front of a tooth looks.',
+    },
+    c_veneer_explorer_0t: {
+      fr: 'Une dent à améliorer',
+      ar: 'سن يحتاج تحسينًا',
+      en: 'A tooth to improve',
+    },
+    c_veneer_explorer_0d: {
+      fr: 'Teinte, forme ou petit défaut : une facette peut corriger l’aspect de la face visible.',
+      ar: 'اللون أو الشكل أو عيب صغير: يمكن للقشرة أن تصحح مظهر الوجه الظاهر.',
+      en: 'Shade, shape or a small flaw: a veneer can change how the visible surface looks.',
+    },
+    c_veneer_explorer_1t: {
+      fr: 'Une fine couche d’émail est retirée',
+      ar: 'إزالة طبقة رقيقة من المينا',
+      en: 'A thin layer of enamel is removed',
+    },
+    c_veneer_explorer_1d: {
+      fr: 'Le dentiste retire une très faible épaisseur d’émail sur la face visible pour loger la facette.',
+      ar: 'يزيل الطبيب طبقة رقيقة جدًا من المينا من الوجه الظاهر ليتسع للقشرة.',
+      en: 'The dentist removes a very thin layer of enamel from the visible face to make room for the veneer.',
+    },
+    c_veneer_explorer_2t: {
+      fr: 'La facette est collée',
+      ar: 'لصق القشرة',
+      en: 'The veneer is bonded',
+    },
+    c_veneer_explorer_2d: {
+      fr: 'Une fine coque en céramique est collée sur la dent. Elle se brosse comme une dent naturelle.',
+      ar: 'تُلصق قشرة رقيقة من السيراميك على السن. تُفرَّش كالسن الطبيعي.',
+      en: 'A thin ceramic shell is bonded to the tooth. It is brushed like a natural tooth.',
+    },
+    c_wisdom_teeth_title: {
+      fr: 'La dent de sagesse',
+      ar: 'ضرس العقل',
+      en: 'The wisdom tooth',
+    },
+    c_wisdom_teeth_lead: {
+      fr: 'Quand elle manque de place, et comment on la retire.',
+      ar: 'عندما لا يجد مكانًا وكيف يُخلع.',
+      en: 'When it has no room, and how it is removed.',
+    },
+    c_wisdom_teeth_0t: {
+      fr: 'Une dent de sagesse incluse',
+      ar: 'ضرس عقل منطمر',
+      en: 'An impacted wisdom tooth',
+    },
+    c_wisdom_teeth_0d: {
+      fr: 'Faute de place, elle reste couchée dans l’os ou sous la gencive. Elle peut causer douleur, infection ou abîmer la dent voisine.',
+      ar: 'لعدم وجود مكان يبقى مائلًا داخل العظم أو تحت اللثة. قد يسبب ألمًا والتهابًا أو يضر بالسن المجاور.',
+      en: 'With no room, it stays tilted in the bone or under the gum. It can cause pain, infection or damage the next tooth.',
+    },
+    c_wisdom_teeth_1t: {
+      fr: 'Elle est dégagée',
+      ar: 'تحريره',
+      en: 'It is freed',
+    },
+    c_wisdom_teeth_1d: {
+      fr: 'Après anesthésie, le dentiste ouvre la gencive et libère la dent, parfois en la sectionnant.',
+      ar: 'بعد التخدير يفتح الطبيب اللثة ويحرر السن وأحيانًا يقسّمه.',
+      en: 'After anaesthesia, the dentist opens the gum and frees the tooth, sometimes by sectioning it.',
+    },
+    c_wisdom_teeth_2t: {
+      fr: 'L’alvéole cicatrise',
+      ar: 'التئام المكان',
+      en: 'The socket heals',
+    },
+    c_wisdom_teeth_2d: {
+      fr: 'Une fois la dent retirée, l’alvéole se referme. Le dentiste vous donne des consignes pour la cicatrisation.',
+      ar: 'بعد خلع السن يلتئم المكان. يعطيك الطبيب تعليمات للشفاء.',
+      en: 'Once the tooth is out, the socket closes. The dentist gives you instructions for healing.',
+    },
     // Brand
     brandName: {
       fr: 'Centre Dentaire Dali',
