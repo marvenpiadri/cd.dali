@@ -1079,15 +1079,6 @@ img, video, canvas, svg { max-width: 100%; }
 }
 
 
-/* Third-party map tiles are inserted by Leaflet at runtime, so enforce their
-   monochrome treatment globally rather than relying on component encapsulation. */
-:root.light .leaflet-container .leaflet-tile {
-  filter: grayscale(1) contrast(.95) !important;
-}
-:root.dark .leaflet-container .leaflet-tile {
-  filter: grayscale(1) invert(1) hue-rotate(180deg) brightness(.82) contrast(.9) !important;
-}
-
 /* Shared sections follow the active theme instead of locking the page to dark mode. */
 .ui-dark-section {
   color: var(--text-primary);
@@ -1152,34 +1143,6 @@ app-dental-3d-viewport .viewport-controls {
   background-color: var(--canvas-surface);
   border-color: var(--canvas-border);
 }
-/* OSM map tiles stay dark and grayscale in both application themes. */
-.leaflet-container .leaflet-tile {
-  filter: grayscale(1) invert(1) hue-rotate(180deg) brightness(.82) contrast(.9) !important;
-}
-
-/* Leaflet creates popup elements outside Angular's component style scope.
-   Keep the clinic popup dark with readable light text in both app themes. */
-.leaflet-container .leaflet-popup-content-wrapper,
-.leaflet-container .leaflet-popup-tip {
-  background: #171717 !important;
-  color: #fafafa !important;
-  border: 1px solid #404040 !important;
-}
-.leaflet-container .leaflet-popup-content {
-  color: #fafafa !important;
-}
-
-
-/* Keep required OpenStreetMap attribution, but remove Leaflet's branding link. */
-.leaflet-control-attribution a[href*="leafletjs.com"] {
-  display: none !important;
-}
-.leaflet-control-attribution a[href*="leafletjs.com"] + span,
-.leaflet-control-attribution a[href*="leafletjs.com"] + span + span {
-  display: none !important;
-}
-
-
 /* Contrast guard for utility-styled buttons.
    A white button surface must never inherit white foreground text. */
 button[class~="bg-white"],
