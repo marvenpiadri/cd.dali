@@ -1256,3 +1256,8 @@ a[href*="wa.me"]:focus-visible {
 .leaflet-bar a:hover { background: var(--surface-raised); color: var(--text-primary); }
 .leaflet-container .leaflet-control-attribution { background: color-mix(in srgb, var(--app-bg) 82%, transparent); color: var(--text-muted); font-size: 10px; }
 .leaflet-container .leaflet-control-attribution a { color: var(--text-secondary); }
+
+/* Buttons on an always-dark stage stay light in the light theme too. */
+.ds-dark button.ds-btn--solid, .ds-dark a.ds-btn--solid { background: #f4f4f5 !important; color: #050608 !important; border-color: #f4f4f5 !important; }
+.ds-dark button.ds-btn--solid app-whatsapp-icon, .ds-dark button.ds-btn--solid app-whatsapp-icon svg { color: #050608 !important; }
+.ds-dark .ds-btn--solid:hover { opacity: .88; }

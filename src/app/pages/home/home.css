@@ -61,7 +61,10 @@ dd a { text-decoration: underline; text-underline-offset: 4px; }
   .demo { position: static; order: 6; padding: 12px var(--gutter) 24px; }
 }
 @media (max-width: 900px) {
-  .stage::after { content: ''; position: absolute; inset: 40% 0 0; z-index: 1; pointer-events: none; background: linear-gradient(to bottom, transparent, #060607e6 60%); }
+  .stage { display: flex; flex-direction: column; justify-content: flex-start; min-height: 0; }
+  .stage app-jaw { position: relative; inset: auto; height: min(56svh, 560px); }
+  .stage-copy { padding-top: 24px; padding-bottom: 72px; }
+  .hint { bottom: 20px; }
   .head, .visit { grid-template-columns: 1fr; }
   .head { align-items: start; gap: 16px; }
   dl > div { grid-template-columns: 1fr; gap: 4px; }
