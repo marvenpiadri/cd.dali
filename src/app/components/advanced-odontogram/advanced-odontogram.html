@@ -125,85 +125,8 @@
                 {{ getToothNumber(tooth) }}
               </span>
 
-              <!-- SVG Multi-Surface Tooth Graphic -->
-              <svg viewBox="0 0 40 40" class="odontogram-tooth-svg" role="img" [attr.aria-label]="'Tooth ' + getToothNumber(tooth)">
-                <defs><clipPath [attr.id]="'tooth-clip-' + tooth.fdi"><path [attr.d]="getToothSilhouette(tooth.type)" /></clipPath></defs>
-                <g [attr.clip-path]="'url(#tooth-clip-' + tooth.fdi + ')'">
-                <!-- Outer Vestibular (Top) -->
-                <path 
-                  d="M 4 13 C 3 7 8 3 14 4 C 17 5 18 7 20 7 C 22 7 23 5 26 4 C 32 3 37 7 36 13 L 29 16 C 24 18 16 18 11 16 Z" 
-                  [attr.fill]="getSurfaceColor(tooth.surfaces.vestibular)"
-                  stroke="#64748b" stroke-opacity=".48" stroke-width=".85"
-                  (click)="onSurfaceClick($event, tooth.fdi, 'vestibular')"
-                  (keydown.enter)="onSurfaceClick($event, tooth.fdi, 'vestibular')"
-                  (keydown.space)="onSurfaceClick($event, tooth.fdi, 'vestibular')"
-                  role="button" tabindex="0" [attr.aria-label]="'Tooth ' + getToothNumber(tooth) + ' vestibular surface'" class="odontogram-surface" />
-
-                <!-- Lingual / Palatal (Bottom) -->
-                <path 
-                  d="M 11 24 C 16 22 24 22 29 24 L 36 27 C 37 33 32 37 26 36 C 23 35 22 33 20 33 C 18 33 17 35 14 36 C 8 37 3 33 4 27 Z" 
-                  [attr.fill]="getSurfaceColor(tooth.surfaces.lingual)"
-                  stroke="#64748b" stroke-opacity=".48" stroke-width=".85"
-                  (click)="onSurfaceClick($event, tooth.fdi, 'lingual')"
-                  (keydown.enter)="onSurfaceClick($event, tooth.fdi, 'lingual')"
-                  (keydown.space)="onSurfaceClick($event, tooth.fdi, 'lingual')"
-                  role="button" tabindex="0" [attr.aria-label]="'Tooth ' + getToothNumber(tooth) + ' lingual surface'" class="odontogram-surface" />
-
-                <!-- Mesial (Inward, right for Q1) -->
-                <path 
-                  d="M 26 4 C 32 3 37 7 36 13 L 31 18 C 32 22 32 27 29 32 L 36 27 C 37 33 32 37 26 36 L 24 29 C 26 24 26 18 24 13 Z" 
-                  [attr.fill]="getSurfaceColor(tooth.surfaces.mesial)"
-                  stroke="#64748b" stroke-opacity=".48" stroke-width=".85"
-                  (click)="onSurfaceClick($event, tooth.fdi, 'mesial')"
-                  (keydown.enter)="onSurfaceClick($event, tooth.fdi, 'mesial')"
-                  (keydown.space)="onSurfaceClick($event, tooth.fdi, 'mesial')"
-                  role="button" tabindex="0" [attr.aria-label]="'Tooth ' + getToothNumber(tooth) + ' mesial surface'" class="odontogram-surface" />
-
-                <!-- Distal (Outward, left for Q1) -->
-                <path 
-                  d="M 14 4 C 8 3 3 7 4 13 L 9 18 C 8 22 8 27 11 32 L 4 27 C 3 33 8 37 14 36 L 16 29 C 14 24 14 18 16 13 Z" 
-                  [attr.fill]="getSurfaceColor(tooth.surfaces.distal)"
-                  stroke="#64748b" stroke-opacity=".48" stroke-width=".85"
-                  (click)="onSurfaceClick($event, tooth.fdi, 'distal')"
-                  (keydown.enter)="onSurfaceClick($event, tooth.fdi, 'distal')"
-                  (keydown.space)="onSurfaceClick($event, tooth.fdi, 'distal')"
-                  role="button" tabindex="0" [attr.aria-label]="'Tooth ' + getToothNumber(tooth) + ' distal surface'" class="odontogram-surface" />
-
-                <!-- Center Occlusal -->
-                <path 
-                  d="M 11 16 C 15 12 25 12 29 16 C 32 20 32 24 29 28 C 25 32 15 32 11 28 C 8 24 8 20 11 16 Z" 
-                  [attr.fill]="getSurfaceColor(tooth.surfaces.occlusal)"
-                  stroke="#64748b" stroke-opacity=".48" stroke-width=".85"
-                  (click)="onSurfaceClick($event, tooth.fdi, 'occlusal')"
-                  (keydown.enter)="onSurfaceClick($event, tooth.fdi, 'occlusal')"
-                  (keydown.space)="onSurfaceClick($event, tooth.fdi, 'occlusal')"
-                  role="button" tabindex="0" [attr.aria-label]="'Tooth ' + getToothNumber(tooth) + ' occlusal surface'" class="odontogram-surface" />
-
-              </g>
-                <path [attr.d]="getToothSilhouette(tooth.type)" class="odontogram-tooth-outline" fill="none" stroke="#94a3b8" stroke-width="1.35" stroke-linejoin="round" pointer-events="none" />
-                <!-- Tooth-type anatomy: fissures and developmental ridges -->
-                @switch (tooth.type) {
-                  @case ('incisor') {
-                    <path d="M 11 13 C 14 15 16 16 20 16 C 24 16 26 15 29 13" fill="none" stroke="#64748b" stroke-opacity=".45" stroke-width="1" stroke-linecap="round" pointer-events="none" />
-                    <path d="M 13 25 Q 20 28 27 25" fill="none" stroke="#64748b" stroke-opacity=".35" stroke-width=".8" stroke-linecap="round" pointer-events="none" />
-                  }
-                  @case ('canine') {
-                    <path d="M 20 8 C 19 15 18 22 20 31" fill="none" stroke="#64748b" stroke-opacity=".55" stroke-width="1.1" stroke-linecap="round" pointer-events="none" />
-                    <path d="M 12 17 Q 16 20 19 20 M 21 20 Q 25 20 28 17" fill="none" stroke="#64748b" stroke-opacity=".35" stroke-width=".8" stroke-linecap="round" pointer-events="none" />
-                  }
-                  @case ('premolar') {
-                    <path d="M 20 10 C 18 15 18 18 20 21 C 22 24 22 27 20 30" fill="none" stroke="#64748b" stroke-opacity=".55" stroke-width="1.1" stroke-linecap="round" pointer-events="none" />
-                    <path d="M 12 14 Q 16 17 18 19 M 28 14 Q 24 17 22 19" fill="none" stroke="#64748b" stroke-opacity=".4" stroke-width=".9" stroke-linecap="round" pointer-events="none" />
-                  }
-                  @case ('molar') {
-                    <path d="M 20 9 C 18 14 17 17 20 20 C 23 23 22 26 20 31 M 20 20 C 16 19 13 18 10 15 M 20 20 C 24 18 27 16 30 13" fill="none" stroke="#64748b" stroke-opacity=".6" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" pointer-events="none" />
-                    <path d="M 12 27 Q 16 24 18 22 M 28 27 Q 24 24 22 22" fill="none" stroke="#64748b" stroke-opacity=".4" stroke-width=".9" stroke-linecap="round" pointer-events="none" />
-                  }
-                }
-                @if (tooth.overallCondition === 'missing') {
-                  <path d="M 7 7 L 33 33 M 33 7 L 7 33" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round" pointer-events="none" />
-                }
-              </svg>
+              <!-- Real 3D tooth, rendered from the jaw model -->
+              <img class="odontogram-tooth-img" [attr.src]="thumb(tooth)" [class.is-missing]="tooth.overallCondition === 'missing'" alt="" width="64" height="64" draggable="false" />
 
               <!-- Condition Badge Dot -->
               <span 
@@ -234,85 +157,8 @@
                 {{ getToothNumber(tooth) }}
               </span>
 
-              <!-- SVG Multi-Surface Tooth Graphic -->
-              <svg viewBox="0 0 40 40" class="odontogram-tooth-svg" role="img" [attr.aria-label]="'Tooth ' + getToothNumber(tooth)">
-                <defs><clipPath [attr.id]="'tooth-clip-' + tooth.fdi"><path [attr.d]="getToothSilhouette(tooth.type)" /></clipPath></defs>
-                <g [attr.clip-path]="'url(#tooth-clip-' + tooth.fdi + ')'">
-                <!-- Outer Vestibular (Top) -->
-                <path 
-                  d="M 4 13 C 3 7 8 3 14 4 C 17 5 18 7 20 7 C 22 7 23 5 26 4 C 32 3 37 7 36 13 L 29 16 C 24 18 16 18 11 16 Z" 
-                  [attr.fill]="getSurfaceColor(tooth.surfaces.vestibular)"
-                  stroke="#64748b" stroke-opacity=".48" stroke-width=".85"
-                  (click)="onSurfaceClick($event, tooth.fdi, 'vestibular')"
-                  (keydown.enter)="onSurfaceClick($event, tooth.fdi, 'vestibular')"
-                  (keydown.space)="onSurfaceClick($event, tooth.fdi, 'vestibular')"
-                  role="button" tabindex="0" [attr.aria-label]="'Tooth ' + getToothNumber(tooth) + ' vestibular surface'" class="odontogram-surface" />
-
-                <!-- Lingual / Palatal (Bottom) -->
-                <path 
-                  d="M 11 24 C 16 22 24 22 29 24 L 36 27 C 37 33 32 37 26 36 C 23 35 22 33 20 33 C 18 33 17 35 14 36 C 8 37 3 33 4 27 Z" 
-                  [attr.fill]="getSurfaceColor(tooth.surfaces.lingual)"
-                  stroke="#64748b" stroke-opacity=".48" stroke-width=".85"
-                  (click)="onSurfaceClick($event, tooth.fdi, 'lingual')"
-                  (keydown.enter)="onSurfaceClick($event, tooth.fdi, 'lingual')"
-                  (keydown.space)="onSurfaceClick($event, tooth.fdi, 'lingual')"
-                  role="button" tabindex="0" [attr.aria-label]="'Tooth ' + getToothNumber(tooth) + ' lingual surface'" class="odontogram-surface" />
-
-                <!-- Mesial (Inward, left for Q2) -->
-                <path 
-                  d="M 14 4 C 8 3 3 7 4 13 L 9 18 C 8 22 8 27 11 32 L 4 27 C 3 33 8 37 14 36 L 16 29 C 14 24 14 18 16 13 Z" 
-                  [attr.fill]="getSurfaceColor(tooth.surfaces.mesial)"
-                  stroke="#64748b" stroke-opacity=".48" stroke-width=".85"
-                  (click)="onSurfaceClick($event, tooth.fdi, 'mesial')"
-                  (keydown.enter)="onSurfaceClick($event, tooth.fdi, 'mesial')"
-                  (keydown.space)="onSurfaceClick($event, tooth.fdi, 'mesial')"
-                  role="button" tabindex="0" [attr.aria-label]="'Tooth ' + getToothNumber(tooth) + ' mesial surface'" class="odontogram-surface" />
-
-                <!-- Distal (Outward, right for Q2) -->
-                <path 
-                  d="M 26 4 C 32 3 37 7 36 13 L 31 18 C 32 22 32 27 29 32 L 36 27 C 37 33 32 37 26 36 L 24 29 C 26 24 26 18 24 13 Z" 
-                  [attr.fill]="getSurfaceColor(tooth.surfaces.distal)"
-                  stroke="#64748b" stroke-opacity=".48" stroke-width=".85"
-                  (click)="onSurfaceClick($event, tooth.fdi, 'distal')"
-                  (keydown.enter)="onSurfaceClick($event, tooth.fdi, 'distal')"
-                  (keydown.space)="onSurfaceClick($event, tooth.fdi, 'distal')"
-                  role="button" tabindex="0" [attr.aria-label]="'Tooth ' + getToothNumber(tooth) + ' distal surface'" class="odontogram-surface" />
-
-                <!-- Center Occlusal -->
-                <path 
-                  d="M 11 16 C 15 12 25 12 29 16 C 32 20 32 24 29 28 C 25 32 15 32 11 28 C 8 24 8 20 11 16 Z" 
-                  [attr.fill]="getSurfaceColor(tooth.surfaces.occlusal)"
-                  stroke="#64748b" stroke-opacity=".48" stroke-width=".85"
-                  (click)="onSurfaceClick($event, tooth.fdi, 'occlusal')"
-                  (keydown.enter)="onSurfaceClick($event, tooth.fdi, 'occlusal')"
-                  (keydown.space)="onSurfaceClick($event, tooth.fdi, 'occlusal')"
-                  role="button" tabindex="0" [attr.aria-label]="'Tooth ' + getToothNumber(tooth) + ' occlusal surface'" class="odontogram-surface" />
-
-              </g>
-                <path [attr.d]="getToothSilhouette(tooth.type)" class="odontogram-tooth-outline" fill="none" stroke="#94a3b8" stroke-width="1.35" stroke-linejoin="round" pointer-events="none" />
-                <!-- Tooth-type anatomy: fissures and developmental ridges -->
-                @switch (tooth.type) {
-                  @case ('incisor') {
-                    <path d="M 11 13 C 14 15 16 16 20 16 C 24 16 26 15 29 13" fill="none" stroke="#64748b" stroke-opacity=".45" stroke-width="1" stroke-linecap="round" pointer-events="none" />
-                    <path d="M 13 25 Q 20 28 27 25" fill="none" stroke="#64748b" stroke-opacity=".35" stroke-width=".8" stroke-linecap="round" pointer-events="none" />
-                  }
-                  @case ('canine') {
-                    <path d="M 20 8 C 19 15 18 22 20 31" fill="none" stroke="#64748b" stroke-opacity=".55" stroke-width="1.1" stroke-linecap="round" pointer-events="none" />
-                    <path d="M 12 17 Q 16 20 19 20 M 21 20 Q 25 20 28 17" fill="none" stroke="#64748b" stroke-opacity=".35" stroke-width=".8" stroke-linecap="round" pointer-events="none" />
-                  }
-                  @case ('premolar') {
-                    <path d="M 20 10 C 18 15 18 18 20 21 C 22 24 22 27 20 30" fill="none" stroke="#64748b" stroke-opacity=".55" stroke-width="1.1" stroke-linecap="round" pointer-events="none" />
-                    <path d="M 12 14 Q 16 17 18 19 M 28 14 Q 24 17 22 19" fill="none" stroke="#64748b" stroke-opacity=".4" stroke-width=".9" stroke-linecap="round" pointer-events="none" />
-                  }
-                  @case ('molar') {
-                    <path d="M 20 9 C 18 14 17 17 20 20 C 23 23 22 26 20 31 M 20 20 C 16 19 13 18 10 15 M 20 20 C 24 18 27 16 30 13" fill="none" stroke="#64748b" stroke-opacity=".6" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" pointer-events="none" />
-                    <path d="M 12 27 Q 16 24 18 22 M 28 27 Q 24 24 22 22" fill="none" stroke="#64748b" stroke-opacity=".4" stroke-width=".9" stroke-linecap="round" pointer-events="none" />
-                  }
-                }
-                @if (tooth.overallCondition === 'missing') {
-                  <path d="M 7 7 L 33 33 M 33 7 L 7 33" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round" pointer-events="none" />
-                }
-              </svg>
+              <!-- Real 3D tooth, rendered from the jaw model -->
+              <img class="odontogram-tooth-img" [attr.src]="thumb(tooth)" [class.is-missing]="tooth.overallCondition === 'missing'" alt="" width="64" height="64" draggable="false" />
 
               <!-- Condition Badge Dot -->
               <span 
@@ -360,85 +206,8 @@
                 [style.background-color]="getSurfaceColor(tooth.overallCondition)">
               </span>
 
-              <!-- SVG Multi-Surface Tooth Graphic -->
-              <svg viewBox="0 0 40 40" class="odontogram-tooth-svg" role="img" [attr.aria-label]="'Tooth ' + getToothNumber(tooth)">
-                <defs><clipPath [attr.id]="'tooth-clip-' + tooth.fdi"><path [attr.d]="getToothSilhouette(tooth.type)" /></clipPath></defs>
-                <g [attr.clip-path]="'url(#tooth-clip-' + tooth.fdi + ')'">
-                <!-- Lingual (Top for lower) -->
-                <path 
-                  d="M 4 13 C 3 7 8 3 14 4 C 17 5 18 7 20 7 C 22 7 23 5 26 4 C 32 3 37 7 36 13 L 29 16 C 24 18 16 18 11 16 Z" 
-                  [attr.fill]="getSurfaceColor(tooth.surfaces.lingual)"
-                  stroke="#64748b" stroke-opacity=".48" stroke-width=".85"
-                  (click)="onSurfaceClick($event, tooth.fdi, 'lingual')"
-                  (keydown.enter)="onSurfaceClick($event, tooth.fdi, 'lingual')"
-                  (keydown.space)="onSurfaceClick($event, tooth.fdi, 'lingual')"
-                  role="button" tabindex="0" [attr.aria-label]="'Tooth ' + getToothNumber(tooth) + ' lingual surface'" class="odontogram-surface" />
-
-                <!-- Vestibular (Bottom for lower) -->
-                <path 
-                  d="M 11 24 C 16 22 24 22 29 24 L 36 27 C 37 33 32 37 26 36 C 23 35 22 33 20 33 C 18 33 17 35 14 36 C 8 37 3 33 4 27 Z" 
-                  [attr.fill]="getSurfaceColor(tooth.surfaces.vestibular)"
-                  stroke="#64748b" stroke-opacity=".48" stroke-width=".85"
-                  (click)="onSurfaceClick($event, tooth.fdi, 'vestibular')"
-                  (keydown.enter)="onSurfaceClick($event, tooth.fdi, 'vestibular')"
-                  (keydown.space)="onSurfaceClick($event, tooth.fdi, 'vestibular')"
-                  role="button" tabindex="0" [attr.aria-label]="'Tooth ' + getToothNumber(tooth) + ' vestibular surface'" class="odontogram-surface" />
-
-                <!-- Mesial (Inward, right for Q4) -->
-                <path 
-                  d="M 26 4 C 32 3 37 7 36 13 L 31 18 C 32 22 32 27 29 32 L 36 27 C 37 33 32 37 26 36 L 24 29 C 26 24 26 18 24 13 Z" 
-                  [attr.fill]="getSurfaceColor(tooth.surfaces.mesial)"
-                  stroke="#64748b" stroke-opacity=".48" stroke-width=".85"
-                  (click)="onSurfaceClick($event, tooth.fdi, 'mesial')"
-                  (keydown.enter)="onSurfaceClick($event, tooth.fdi, 'mesial')"
-                  (keydown.space)="onSurfaceClick($event, tooth.fdi, 'mesial')"
-                  role="button" tabindex="0" [attr.aria-label]="'Tooth ' + getToothNumber(tooth) + ' mesial surface'" class="odontogram-surface" />
-
-                <!-- Distal (Outward, left for Q4) -->
-                <path 
-                  d="M 14 4 C 8 3 3 7 4 13 L 9 18 C 8 22 8 27 11 32 L 4 27 C 3 33 8 37 14 36 L 16 29 C 14 24 14 18 16 13 Z" 
-                  [attr.fill]="getSurfaceColor(tooth.surfaces.distal)"
-                  stroke="#64748b" stroke-opacity=".48" stroke-width=".85"
-                  (click)="onSurfaceClick($event, tooth.fdi, 'distal')"
-                  (keydown.enter)="onSurfaceClick($event, tooth.fdi, 'distal')"
-                  (keydown.space)="onSurfaceClick($event, tooth.fdi, 'distal')"
-                  role="button" tabindex="0" [attr.aria-label]="'Tooth ' + getToothNumber(tooth) + ' distal surface'" class="odontogram-surface" />
-
-                <!-- Center Occlusal -->
-                <path 
-                  d="M 11 16 C 15 12 25 12 29 16 C 32 20 32 24 29 28 C 25 32 15 32 11 28 C 8 24 8 20 11 16 Z" 
-                  [attr.fill]="getSurfaceColor(tooth.surfaces.occlusal)"
-                  stroke="#64748b" stroke-opacity=".48" stroke-width=".85"
-                  (click)="onSurfaceClick($event, tooth.fdi, 'occlusal')"
-                  (keydown.enter)="onSurfaceClick($event, tooth.fdi, 'occlusal')"
-                  (keydown.space)="onSurfaceClick($event, tooth.fdi, 'occlusal')"
-                  role="button" tabindex="0" [attr.aria-label]="'Tooth ' + getToothNumber(tooth) + ' occlusal surface'" class="odontogram-surface" />
-
-              </g>
-                <path [attr.d]="getToothSilhouette(tooth.type)" class="odontogram-tooth-outline" fill="none" stroke="#94a3b8" stroke-width="1.35" stroke-linejoin="round" pointer-events="none" />
-                <!-- Tooth-type anatomy: fissures and developmental ridges -->
-                @switch (tooth.type) {
-                  @case ('incisor') {
-                    <path d="M 11 13 C 14 15 16 16 20 16 C 24 16 26 15 29 13" fill="none" stroke="#64748b" stroke-opacity=".45" stroke-width="1" stroke-linecap="round" pointer-events="none" />
-                    <path d="M 13 25 Q 20 28 27 25" fill="none" stroke="#64748b" stroke-opacity=".35" stroke-width=".8" stroke-linecap="round" pointer-events="none" />
-                  }
-                  @case ('canine') {
-                    <path d="M 20 8 C 19 15 18 22 20 31" fill="none" stroke="#64748b" stroke-opacity=".55" stroke-width="1.1" stroke-linecap="round" pointer-events="none" />
-                    <path d="M 12 17 Q 16 20 19 20 M 21 20 Q 25 20 28 17" fill="none" stroke="#64748b" stroke-opacity=".35" stroke-width=".8" stroke-linecap="round" pointer-events="none" />
-                  }
-                  @case ('premolar') {
-                    <path d="M 20 10 C 18 15 18 18 20 21 C 22 24 22 27 20 30" fill="none" stroke="#64748b" stroke-opacity=".55" stroke-width="1.1" stroke-linecap="round" pointer-events="none" />
-                    <path d="M 12 14 Q 16 17 18 19 M 28 14 Q 24 17 22 19" fill="none" stroke="#64748b" stroke-opacity=".4" stroke-width=".9" stroke-linecap="round" pointer-events="none" />
-                  }
-                  @case ('molar') {
-                    <path d="M 20 9 C 18 14 17 17 20 20 C 23 23 22 26 20 31 M 20 20 C 16 19 13 18 10 15 M 20 20 C 24 18 27 16 30 13" fill="none" stroke="#64748b" stroke-opacity=".6" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" pointer-events="none" />
-                    <path d="M 12 27 Q 16 24 18 22 M 28 27 Q 24 24 22 22" fill="none" stroke="#64748b" stroke-opacity=".4" stroke-width=".9" stroke-linecap="round" pointer-events="none" />
-                  }
-                }
-                @if (tooth.overallCondition === 'missing') {
-                  <path d="M 7 7 L 33 33 M 33 7 L 7 33" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round" pointer-events="none" />
-                }
-              </svg>
+              <!-- Real 3D tooth, rendered from the jaw model -->
+              <img class="odontogram-tooth-img" [attr.src]="thumb(tooth)" [class.is-missing]="tooth.overallCondition === 'missing'" alt="" width="64" height="64" draggable="false" />
 
               <!-- Tooth Number -->
               <span class="odg-tooth-number">
@@ -469,85 +238,8 @@
                 [style.background-color]="getSurfaceColor(tooth.overallCondition)">
               </span>
 
-              <!-- SVG Multi-Surface Tooth Graphic -->
-              <svg viewBox="0 0 40 40" class="odontogram-tooth-svg" role="img" [attr.aria-label]="'Tooth ' + getToothNumber(tooth)">
-                <defs><clipPath [attr.id]="'tooth-clip-' + tooth.fdi"><path [attr.d]="getToothSilhouette(tooth.type)" /></clipPath></defs>
-                <g [attr.clip-path]="'url(#tooth-clip-' + tooth.fdi + ')'">
-                <!-- Lingual (Top for lower) -->
-                <path 
-                  d="M 4 13 C 3 7 8 3 14 4 C 17 5 18 7 20 7 C 22 7 23 5 26 4 C 32 3 37 7 36 13 L 29 16 C 24 18 16 18 11 16 Z" 
-                  [attr.fill]="getSurfaceColor(tooth.surfaces.lingual)"
-                  stroke="#64748b" stroke-opacity=".48" stroke-width=".85"
-                  (click)="onSurfaceClick($event, tooth.fdi, 'lingual')"
-                  (keydown.enter)="onSurfaceClick($event, tooth.fdi, 'lingual')"
-                  (keydown.space)="onSurfaceClick($event, tooth.fdi, 'lingual')"
-                  role="button" tabindex="0" [attr.aria-label]="'Tooth ' + getToothNumber(tooth) + ' lingual surface'" class="odontogram-surface" />
-
-                <!-- Vestibular (Bottom for lower) -->
-                <path 
-                  d="M 11 24 C 16 22 24 22 29 24 L 36 27 C 37 33 32 37 26 36 C 23 35 22 33 20 33 C 18 33 17 35 14 36 C 8 37 3 33 4 27 Z" 
-                  [attr.fill]="getSurfaceColor(tooth.surfaces.vestibular)"
-                  stroke="#64748b" stroke-opacity=".48" stroke-width=".85"
-                  (click)="onSurfaceClick($event, tooth.fdi, 'vestibular')"
-                  (keydown.enter)="onSurfaceClick($event, tooth.fdi, 'vestibular')"
-                  (keydown.space)="onSurfaceClick($event, tooth.fdi, 'vestibular')"
-                  role="button" tabindex="0" [attr.aria-label]="'Tooth ' + getToothNumber(tooth) + ' vestibular surface'" class="odontogram-surface" />
-
-                <!-- Mesial (Inward, left for Q3) -->
-                <path 
-                  d="M 14 4 C 8 3 3 7 4 13 L 9 18 C 8 22 8 27 11 32 L 4 27 C 3 33 8 37 14 36 L 16 29 C 14 24 14 18 16 13 Z" 
-                  [attr.fill]="getSurfaceColor(tooth.surfaces.mesial)"
-                  stroke="#64748b" stroke-opacity=".48" stroke-width=".85"
-                  (click)="onSurfaceClick($event, tooth.fdi, 'mesial')"
-                  (keydown.enter)="onSurfaceClick($event, tooth.fdi, 'mesial')"
-                  (keydown.space)="onSurfaceClick($event, tooth.fdi, 'mesial')"
-                  role="button" tabindex="0" [attr.aria-label]="'Tooth ' + getToothNumber(tooth) + ' mesial surface'" class="odontogram-surface" />
-
-                <!-- Distal (Outward, right for Q3) -->
-                <path 
-                  d="M 26 4 C 32 3 37 7 36 13 L 31 18 C 32 22 32 27 29 32 L 36 27 C 37 33 32 37 26 36 L 24 29 C 26 24 26 18 24 13 Z" 
-                  [attr.fill]="getSurfaceColor(tooth.surfaces.distal)"
-                  stroke="#64748b" stroke-opacity=".48" stroke-width=".85"
-                  (click)="onSurfaceClick($event, tooth.fdi, 'distal')"
-                  (keydown.enter)="onSurfaceClick($event, tooth.fdi, 'distal')"
-                  (keydown.space)="onSurfaceClick($event, tooth.fdi, 'distal')"
-                  role="button" tabindex="0" [attr.aria-label]="'Tooth ' + getToothNumber(tooth) + ' distal surface'" class="odontogram-surface" />
-
-                <!-- Center Occlusal -->
-                <path 
-                  d="M 11 16 C 15 12 25 12 29 16 C 32 20 32 24 29 28 C 25 32 15 32 11 28 C 8 24 8 20 11 16 Z" 
-                  [attr.fill]="getSurfaceColor(tooth.surfaces.occlusal)"
-                  stroke="#64748b" stroke-opacity=".48" stroke-width=".85"
-                  (click)="onSurfaceClick($event, tooth.fdi, 'occlusal')"
-                  (keydown.enter)="onSurfaceClick($event, tooth.fdi, 'occlusal')"
-                  (keydown.space)="onSurfaceClick($event, tooth.fdi, 'occlusal')"
-                  role="button" tabindex="0" [attr.aria-label]="'Tooth ' + getToothNumber(tooth) + ' occlusal surface'" class="odontogram-surface" />
-
-              </g>
-                <path [attr.d]="getToothSilhouette(tooth.type)" class="odontogram-tooth-outline" fill="none" stroke="#94a3b8" stroke-width="1.35" stroke-linejoin="round" pointer-events="none" />
-                <!-- Tooth-type anatomy: fissures and developmental ridges -->
-                @switch (tooth.type) {
-                  @case ('incisor') {
-                    <path d="M 11 13 C 14 15 16 16 20 16 C 24 16 26 15 29 13" fill="none" stroke="#64748b" stroke-opacity=".45" stroke-width="1" stroke-linecap="round" pointer-events="none" />
-                    <path d="M 13 25 Q 20 28 27 25" fill="none" stroke="#64748b" stroke-opacity=".35" stroke-width=".8" stroke-linecap="round" pointer-events="none" />
-                  }
-                  @case ('canine') {
-                    <path d="M 20 8 C 19 15 18 22 20 31" fill="none" stroke="#64748b" stroke-opacity=".55" stroke-width="1.1" stroke-linecap="round" pointer-events="none" />
-                    <path d="M 12 17 Q 16 20 19 20 M 21 20 Q 25 20 28 17" fill="none" stroke="#64748b" stroke-opacity=".35" stroke-width=".8" stroke-linecap="round" pointer-events="none" />
-                  }
-                  @case ('premolar') {
-                    <path d="M 20 10 C 18 15 18 18 20 21 C 22 24 22 27 20 30" fill="none" stroke="#64748b" stroke-opacity=".55" stroke-width="1.1" stroke-linecap="round" pointer-events="none" />
-                    <path d="M 12 14 Q 16 17 18 19 M 28 14 Q 24 17 22 19" fill="none" stroke="#64748b" stroke-opacity=".4" stroke-width=".9" stroke-linecap="round" pointer-events="none" />
-                  }
-                  @case ('molar') {
-                    <path d="M 20 9 C 18 14 17 17 20 20 C 23 23 22 26 20 31 M 20 20 C 16 19 13 18 10 15 M 20 20 C 24 18 27 16 30 13" fill="none" stroke="#64748b" stroke-opacity=".6" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" pointer-events="none" />
-                    <path d="M 12 27 Q 16 24 18 22 M 28 27 Q 24 24 22 22" fill="none" stroke="#64748b" stroke-opacity=".4" stroke-width=".9" stroke-linecap="round" pointer-events="none" />
-                  }
-                }
-                @if (tooth.overallCondition === 'missing') {
-                  <path d="M 7 7 L 33 33 M 33 7 L 7 33" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round" pointer-events="none" />
-                }
-              </svg>
+              <!-- Real 3D tooth, rendered from the jaw model -->
+              <img class="odontogram-tooth-img" [attr.src]="thumb(tooth)" [class.is-missing]="tooth.overallCondition === 'missing'" alt="" width="64" height="64" draggable="false" />
 
               <!-- Tooth Number -->
               <span class="odg-tooth-number">

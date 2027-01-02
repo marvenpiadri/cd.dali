@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  afterNextRender,
   computed,
   input,
   output,
@@ -8,6 +9,7 @@ import {
 } from '@angular/core';
 import {UpperCasePipe} from '@angular/common';
 import {TranslatePipe} from '../../pipes/translate.pipe';
+import {toothThumbs} from '../../three/tooth-thumbs';
 
 export type ToothSurface = 'occlusal' | 'mesial' | 'distal' | 'vestibular' | 'lingual' | 'root' | 'crown';
 export type ToothCondition = 'healthy' | 'caries' | 'composite' | 'crown' | 'implant' | 'endo' | 'missing' | 'veneer';
@@ -38,6 +40,14 @@ export interface OdontogramToothState {
   templateUrl: './advanced-odontogram.html',
 })
 export class AdvancedOdontogramComponent {
+  private readonly thumbs = signal<((fdi: number, condition: string) => string) | null>(null);
+  constructor() {
+    afterNextRender(() => { toothThumbs().then((t) => this.thumbs.set(t)).catch(() => this.thumbs.set(null)); });
+  }
+  thumb(tooth: OdontogramToothState): string | null {
+    return this.thumbs()?.(tooth.fdi, tooth.overallCondition) || null;
+  }
+
   // Inputs
   readonly selectedFdi = input<number | null>(46);
   readonly readOnly = input<boolean>(false);
