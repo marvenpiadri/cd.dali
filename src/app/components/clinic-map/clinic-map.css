@@ -75,9 +75,7 @@
   overflow: hidden;
   background: var(--app-bg, #090909);
 }
-.clinic-map-canvas { position: relative; z-index: 0; display: block; width: 100%; height: 100%; min-height: 30rem; border: 0; }
-/* The embed has no dark style, so dark mode inverts it and turns the hues back. */
-:host-context(.dark) .clinic-map-canvas { filter: invert(.92) hue-rotate(180deg) saturate(.7) contrast(.9); }
+.clinic-map-canvas { position: relative; z-index: 0; width: 100%; height: 100%; min-height: 30rem; }
 .clinic-map-footer {
   display: flex;
   flex-wrap: wrap;
@@ -118,6 +116,21 @@
 :host-context(.dark) .clinic-map-layer-button:hover { background: #333333; color: #fafafa; }
 :host-context(.dark) .clinic-map-layer-button.is-active { background: #fafafa; color: #111111; }
 
+.leaflet-container { background-color: var(--app-bg, #090909) !important; font-family: inherit; }
+/* Tile filter is applied globally in src/styles.css because Leaflet creates tiles dynamically. */
+.custom-clinical-marker { border: 0; background: transparent; }
+.leaflet-popup-content-wrapper {
+  padding: 4px;
+  border-radius: 12px;
+  background: #171717;
+  color: #fafafa;
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 50%), 0 10px 10px -5px rgb(0 0 0 / 18%);
+}
+.leaflet-popup-tip { background: #171717; }
+.leaflet-popup-content-wrapper { border: 1px solid #404040; }
+.leaflet-popup-tip { border: 1px solid #404040; }
+.leaflet-container .leaflet-control-attribution { background: rgb(23 23 23 / 85%) !important; color: #d4d4d4 !important; font-size: .625rem; }
+.leaflet-container .leaflet-control-attribution a { color: #e5e5e5 !important; }
 
 @media (max-width: 640px) {
   .clinic-map-header { align-items: stretch; padding: 1rem; }
@@ -134,6 +147,23 @@
   }
 }
 
+
+/* Map canvas and popup chrome stay dark in both application themes. */
+:host-context(.light) .map-frame-wrapper { background: #090909; }
+:host-context(.light) .leaflet-container { background-color: #090909 !important; }
+:host-context(.light) .leaflet-popup-content-wrapper,
+:host-context(.light) .leaflet-popup-tip {
+  background: #171717;
+  color: #fafafa;
+  border-color: #404040;
+}
+:host-context(.light) .leaflet-container .leaflet-control-attribution {
+  background: rgb(23 23 23 / 88%) !important;
+  color: #d4d4d4 !important;
+}
+:host-context(.light) .leaflet-container .leaflet-control-attribution a {
+  color: #e5e5e5 !important;
+}
 
 /* Flush: the map is a band of the page, not a framed card. */
 :host(.flush) .clinic-map-card { border: 0; border-radius: 0; background: transparent; box-shadow: none; }
