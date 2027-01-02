@@ -15,15 +15,15 @@ const ENAMEL = 0xefe9dc;
 /** Renders the real tooth meshes (same ones as the 3D jaw) into small images, one WebGL context for all of them. */
 export async function toothThumbs(): Promise<(fdi: number, condition: string) => string> {
   const [THREE, env, d] = await Promise.all([import('three'), import('three/examples/jsm/environments/RoomEnvironment.js'), load()]);
-  const size = 192, canvas = document.createElement('canvas');
+  const W = 180, H = 330, canvas = document.createElement('canvas');
   const r = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, preserveDrawingBuffer: true });
-  r.setSize(size, size, false); r.setClearColor(0, 0); r.toneMapping = THREE.ACESFilmicToneMapping;
+  r.setSize(W, H, false); r.setClearColor(0, 0); r.toneMapping = THREE.ACESFilmicToneMapping;
   const pm = new THREE.PMREMGenerator(r), scene = new THREE.Scene();
   scene.environment = pm.fromScene(new env.RoomEnvironment(), 0.04).texture;
   const key = new THREE.DirectionalLight(0xffffff, 1.4); key.position.set(-2, -3, 2); scene.add(key);
   const teeth = d.parts.filter((p) => p.group === 'tooth' && p.fdi);
   const tallest = Math.max(...teeth.map((p) => p.hi[2] - p.lo[2]));
-  const half = tallest * 0.55, cam = new THREE.OrthographicCamera(-half, half, half, -half, -500, 500);
+  const halfH = tallest * 0.55, halfW = (halfH * W) / H, cam = new THREE.OrthographicCamera(-halfW, halfW, halfH, -halfH, -500, 500);
   const mid = teeth.map((p) => [(p.lo[0] + p.hi[0]) / 2, (p.lo[1] + p.hi[1]) / 2]);
   const arch = [mid.reduce((a, m) => a + m[0], 0) / mid.length, mid.reduce((a, m) => a + m[1], 0) / mid.length]; // arch centre: teeth are viewed from outside, looking at the cheek/lip side
   const cache = new Map<string, string>();
